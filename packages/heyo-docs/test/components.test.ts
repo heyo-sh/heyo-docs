@@ -533,6 +533,40 @@ test("renders declarative header navigation as Button links", () => {
   expect(html).toContain('data-variant="primary"');
 });
 
+test("spaces header navigation links and keeps them at the header text size", () => {
+  const html = renderToStaticMarkup(
+    createElement(DocsApp, {
+      config: heyoDocs({
+        navigation: [
+          { label: "Readme", href: "https://example.com" },
+          { label: "GitHub", href: "https://github.com/acme" },
+        ],
+      }),
+      iconSet,
+      pages,
+      pathname: "/",
+    }),
+  );
+
+  const start = html.indexOf('aria-label="Primary navigation"');
+  const nav = html.slice(start, html.indexOf("</nav>", start));
+  const navClass = nav.match(/class="([^"]*)"/)?.[1].split(" ") ?? [];
+  // heyo-ui link buttons have no padding, so without a gap the labels touch.
+  expect(navClass).toEqual(
+    expect.arrayContaining(["flex", "items-center", "gap-4"]),
+  );
+
+  const links = [...nav.matchAll(/<a [^>]*class="([^"]*)"/g)].map((match) =>
+    match[1].split(" "),
+  );
+  expect(links).toHaveLength(2);
+  for (const linkClass of links) {
+    expect(linkClass).toContain("text-sm");
+    expect(linkClass).not.toContain("text-base");
+    expect(linkClass).toContain("text-heyo-link");
+  }
+});
+
 test("renders bordered page navigation and the Heyo credit", () => {
   const html = renderToStaticMarkup(
     createElement(PageNavigation, {

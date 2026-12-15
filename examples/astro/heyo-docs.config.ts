@@ -1,7 +1,7 @@
 import { heyoDocs } from "@heyo-sh/heyo-docs/config";
 
 export default heyoDocs({
-  siteUrl: "https://docs.heyo.sh",
+  siteUrl: "https://docs.example.com",
   title: "Heyo Docs example",
   description: "The thin React Router shell around the Heyo Docs runtime.",
   content: "./content",
@@ -51,7 +51,7 @@ export default heyoDocs({
   ],
   footer: {
     github: "https://github.com/heyo-sh/heyo-docs",
-    website: "https://docs.heyo.sh",
+    website: "https://heyo.sh/heyo-docs/",
   },
   branding: { name: "Heyo Docs", logo: "/logo.svg" },
 });

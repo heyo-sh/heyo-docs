@@ -231,7 +231,7 @@
     "./theme/heyo.css": "./dist/theme/heyo.css"
   },
   "description": "A documentation runtime built on heyo-ui for React Router and Astro.",
-  "homepage": "https://docs.heyo.sh",
+  "homepage": "https://heyo.sh/heyo-docs/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/heyo-sh/heyo-docs.git"
