@@ -18,7 +18,6 @@ import {
   type MetaFunction,
 } from "react-router";
 import { forwardRef, type ComponentPropsWithoutRef } from "react";
-import { __HEYO_THEME_IDENTIFIER__ } from "@heyo-sh/heyo-docs/theme/__HEYO_THEME__";
 
 import { iconSet } from "../heyo-docs-icons";
 import { config } from "virtual:heyo-docs-config";
@@ -129,7 +128,6 @@ function DocsShell({
       openApiRequestUrl="/heyo-docs-internal/openapi-request"
       pages={pages}
       pathname={pathname}
-      theme={__HEYO_THEME_IDENTIFIER__}
       isDark={mounted ? resolvedTheme === "dark" : undefined}
       onThemeToggle={mounted ? toggleTheme : undefined}
     />

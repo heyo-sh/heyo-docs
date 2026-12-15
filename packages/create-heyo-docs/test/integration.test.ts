@@ -75,7 +75,10 @@ async function expectBuiltThemeUtilities(
   // This utility belongs to a shared DocsApp chunk rather than the root or
   // theme entrypoint. Its presence prevents a regression where Tailwind only
   // scanned dist/index.js and shipped a partially unstyled theme.
-  expect(stylesheets.join("\n")).toContain("sm\\:grid-cols-2");
+  const css = stylesheets.join("\n");
+  expect(css).toContain("sm\\:grid-cols-2");
+  // The host must also scan the separately published heyo-ui primitives.
+  expect(css).toContain(".bg-heyo-brand");
 }
 
 function expectCloudflareAuthMapping(routeSource: string): void {
@@ -87,17 +90,14 @@ function expectCloudflareAuthMapping(routeSource: string): void {
 
 async function enableCloudflareChat(
   projectPath: string,
-  template: "react-router" | "astro" | "next",
+  template: "react-router" | "astro",
 ): Promise<void> {
   const path = join(projectPath, "heyo-docs.config.ts");
   const source = await Bun.file(path).text();
   const resolver =
-    template === "next"
-      ? `const { getCloudflareContext } = await import("@opennextjs/cloudflare");
-          return getCloudflareContext().env.HEYO_DOCS_AI_API_KEY ?? "";`
-      : template === "react-router"
-        ? `return process.env.HEYO_DOCS_AI_API_KEY ?? "";`
-        : `const { env } = await import("cloudflare:workers");
+    template === "react-router"
+      ? `return process.env.HEYO_DOCS_AI_API_KEY ?? "";`
+      : `const { env } = await import("cloudflare:workers");
           return env.HEYO_DOCS_AI_API_KEY ?? "";`;
   const configured = source.replace(
     "  // Set this before deploying",
@@ -164,7 +164,6 @@ describe.serial("generated React Router projects", () => {
         projectName: name,
         template: "react-router",
         deployment,
-        theme: "grain",
         packageManager: "bun",
         install: false,
         cwd: temporaryRoot,
@@ -210,9 +209,6 @@ describe.serial("generated React Router projects", () => {
       expect(
         await Bun.file(join(projectPath, "app/routes/home.tsx")).text(),
       ).toContain('firstPage.slug === "/"');
-      expect(
-        await Bun.file(join(projectPath, "components.json")).text(),
-      ).toContain('"style": "base-mira"');
       expect(
         await Bun.file(join(projectPath, "app/root.tsx")).text(),
       ).toContain('import "virtual:heyo-docs-theme.css"');
@@ -266,12 +262,6 @@ describe.serial("generated React Router projects", () => {
           "react-router build && wrangler deploy",
         );
       }
-      if (deployment === "vercel") {
-        expect(await Bun.file(join(projectPath, "vercel.json")).exists()).toBe(
-          true,
-        );
-        expect(packageJson.scripts.deploy).toBe("vercel --prod");
-      }
       if (deployment === "later")
         expect(packageJson.scripts.deploy).toBeUndefined();
     }, 180_000);
@@ -286,7 +276,7 @@ describe.serial("generated Astro projects", () => {
     projectToClean = undefined;
   });
 
-  for (const deployment of ["cloudflare", "vercel", "later"] as Deployment[]) {
+  for (const deployment of ["cloudflare", "later"] as Deployment[]) {
     test(`${deployment} installs and builds`, async () => {
       const name = `astro-docs-${deployment}`;
       projectToClean = join(temporaryRoot, name);
@@ -294,7 +284,6 @@ describe.serial("generated Astro projects", () => {
         projectName: name,
         template: "astro",
         deployment,
-        theme: "grain",
         packageManager: "bun",
         install: false,
         cwd: temporaryRoot,
@@ -356,9 +345,6 @@ describe.serial("generated Astro projects", () => {
         await Bun.file(join(projectPath, "src/pages/index.astro")).text(),
       ).toContain("<AstroDocsApp client:load pathname={pathname} />");
       expect(
-        await Bun.file(join(projectPath, "components.json")).text(),
-      ).toContain('"style": "base-mira"');
-      expect(
         await Bun.file(
           join(projectPath, "src/layouts/docs-layout.astro"),
         ).text(),
@@ -384,179 +370,12 @@ describe.serial("generated Astro projects", () => {
           ).exists(),
         ).toBe(true);
       }
-      if (deployment === "vercel") {
-        expect(await Bun.file(join(projectPath, "vercel.json")).exists()).toBe(
-          true,
-        );
-        expect(packageJson.scripts.deploy).toBe("vercel --prod");
-        expect(packageJson.scripts.start).toBe("vercel dev");
-        expect(
-          await Bun.file(
-            join(projectPath, ".vercel/output/config.json"),
-          ).exists(),
-        ).toBe(true);
-      }
       if (deployment === "later") {
         expect(packageJson.scripts.deploy).toBeUndefined();
         expect(
           await Bun.file(join(projectPath, "dist/server/entry.mjs")).exists(),
         ).toBe(true);
       }
-    }, 180_000);
-  }
-});
-
-describe.serial("generated Next.js projects", () => {
-  let projectToClean: string | undefined;
-  afterEach(async () => {
-    if (projectToClean)
-      await rm(projectToClean, { recursive: true, force: true });
-    projectToClean = undefined;
-  });
-
-  for (const deployment of ["cloudflare", "vercel", "later"] as Deployment[]) {
-    test(`${deployment} installs and builds`, async () => {
-      // A lockfile in an ancestor directory used to make Turbopack choose that
-      // directory as its root instead of the generated project's directory.
-      await Bun.write(join(temporaryRoot, "package-lock.json"), "{}\n");
-      const name = `next-docs-${deployment}`;
-      projectToClean = join(temporaryRoot, name);
-      const { projectPath } = await scaffoldProject({
-        projectName: name,
-        template: "next",
-        deployment,
-        theme: "grain",
-        packageManager: "bun",
-        install: false,
-        cwd: temporaryRoot,
-        heyoDocsVersion: `file:${tarball}`,
-      });
-      await run(["bun", "install"], projectPath);
-      if (deployment === "cloudflare")
-        await enableCloudflareChat(projectPath, "next");
-      await run(["bun", "run", "typecheck"], projectPath);
-      await run(["bun", "run", "build"], projectPath);
-      const packageJson = JSON.parse(
-        await Bun.file(join(projectPath, "package.json")).text(),
-      ) as {
-        dependencies: Record<string, string>;
-        scripts: Record<string, string>;
-      };
-      expect(packageJson.dependencies["@heyo-sh/heyo-docs"]).toBe(
-        `file:${tarball}`,
-      );
-      expect(packageJson.scripts.build).toContain("next build");
-      expect(packageJson.scripts.build).not.toContain("--webpack");
-      await expectBuiltThemeUtilities(projectPath, ".next/static");
-      await expectCompleteDocumentationHtml(
-        join(projectPath, ".next/server/app/index.html"),
-      );
-      expect(
-        await Bun.file(join(projectPath, "app/robots.txt/route.ts")).text(),
-      ).toContain("Sitemap:");
-      expect(
-        await Bun.file(join(projectPath, "app/sitemap.xml/route.ts")).text(),
-      ).toContain("sitemapXml");
-      expect(
-        await Bun.file(join(projectPath, "app/rss.xml/route.ts")).text(),
-      ).toContain("rssXml");
-      expect(
-        await Bun.file(join(projectPath, "app/llms.txt/route.ts")).exists(),
-      ).toBe(true);
-      expect(
-        await Bun.file(
-          join(projectPath, "app/llms-full.txt/route.ts"),
-        ).exists(),
-      ).toBe(true);
-      expect(
-        await Bun.file(
-          join(
-            projectPath,
-            "app/heyo-docs-internal/markdown/[[...slug]]/route.ts",
-          ),
-        ).exists(),
-      ).toBe(true);
-      const nextConfig = await Bun.file(
-        join(projectPath, "next.config.ts"),
-      ).text();
-      expect(nextConfig).toContain("heyoDocsMdxOptions");
-      expect(nextConfig).toContain("serverExternalPackages: [");
-      expect(nextConfig).toContain('"@mariozechner/pi-ai"');
-      expect(nextConfig).toContain("turbopack: {");
-      expect(nextConfig).toContain("root: projectRoot,");
-      expect(nextConfig).toContain('source: "/:path*.md"');
-      expect(nextConfig).toContain(
-        'destination: "/heyo-docs-internal/markdown/:path*.md"',
-      );
-      expect(await Bun.file(join(projectPath, "proxy.ts")).exists()).toBe(
-        false,
-      );
-      expect(
-        await Bun.file(
-          join(projectPath, "scripts/generate-heyo-docs.ts"),
-        ).text(),
-      ).toContain("generateNextContent");
-      expect(
-        await Bun.file(join(projectPath, "content/index.mdx")).exists(),
-      ).toBe(true);
-      expect(
-        await Bun.file(join(projectPath, "components.json")).text(),
-      ).toContain('"style": "base-mira"');
-      const nextLayoutSource = await Bun.file(
-        join(projectPath, "app/layout.tsx"),
-      ).text();
-      expect(nextLayoutSource).toContain('import "./_heyo-docs/theme.css"');
-      expect(nextLayoutSource).toContain("nextSiteSeo(config)");
-      expect(
-        await Bun.file(join(projectPath, "app/heyo-docs-icons.tsx")).text(),
-      ).toContain('from "@remixicon/react"');
-      expect(
-        await Bun.file(join(projectPath, "app/[[...slug]]/page.tsx")).text(),
-      ).toContain("redirect(firstPage.slug)");
-      expect(
-        await Bun.file(join(projectPath, ".next/server/app/page.js")).exists(),
-      ).toBe(false);
-      expect(
-        await Bun.file(
-          join(projectPath, ".next/server/app/[[...slug]]/page.js"),
-        ).exists(),
-      ).toBe(true);
-      expect(
-        await Bun.file(join(projectPath, "app/[[...slug]]/page.tsx")).text(),
-      ).toContain('dynamic = "force-static"');
-      expect(
-        await Bun.file(
-          join(projectPath, "app/heyo-docs-internal/openapi-request/route.ts"),
-        ).exists(),
-      ).toBe(true);
-      if (deployment === "cloudflare") {
-        expectCloudflareAuthMapping(
-          await Bun.file(
-            join(projectPath, "app/heyo-docs-internal/ai-chat/route.ts"),
-          ).text(),
-        );
-        await run(["bun", "x", "opennextjs-cloudflare", "build"], projectPath);
-        expect(
-          await Bun.file(join(projectPath, "wrangler.jsonc")).exists(),
-        ).toBe(true);
-        expect(packageJson.scripts.deploy).toBe(
-          "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
-        );
-        expect(
-          await Bun.file(join(projectPath, "open-next.config.ts")).text(),
-        ).toContain("defineCloudflareConfig");
-        expect(
-          await Bun.file(join(projectPath, ".open-next/worker.js")).exists(),
-        ).toBe(true);
-      }
-      if (deployment === "vercel") {
-        expect(await Bun.file(join(projectPath, "vercel.json")).exists()).toBe(
-          true,
-        );
-        expect(packageJson.scripts.deploy).toBe("vercel --prod");
-      }
-      if (deployment === "later")
-        expect(packageJson.scripts.deploy).toBeUndefined();
     }, 180_000);
   }
 });

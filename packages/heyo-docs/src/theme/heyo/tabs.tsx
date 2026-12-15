@@ -1,11 +1,6 @@
 import { DocsLink } from "../../components/docs-link";
 import { Icon } from "../../components/icons";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "../../components/ui/dropdown-menu";
+import { Dropdown } from "@heyo-sh/heyo-ui/components/dropdown";
 import { navigationGroupContainsPath, navigationPages } from "../../navigation";
 import type { TabsProps } from "../../types";
 import { CheckGlyph, ChevronDownGlyph } from "./glyphs";
@@ -40,8 +35,8 @@ export function HeyoNavigationTabs({ currentPath, navigation }: TabsProps) {
   if (!currentGroup) return null;
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger
+    <Dropdown>
+      <Dropdown.Trigger
         aria-label="Documentation groups"
         className="flex h-8 w-full min-w-0 cursor-pointer items-center gap-2 rounded-lg bg-card px-2.5 text-sm font-medium text-foreground shadow-xs ring-1 ring-border transition-colors duration-100 hover:bg-muted focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ring aria-expanded:bg-muted"
       >
@@ -53,15 +48,15 @@ export function HeyoNavigationTabs({ currentPath, navigation }: TabsProps) {
           {currentGroup.group}
         </span>
         <ChevronDownGlyph className="size-3.5 shrink-0 text-muted-foreground" />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="w-(--anchor-width)">
+      </Dropdown.Trigger>
+      <Dropdown.Content align="start" className="w-(--anchor-width)">
         {navigation.map((group) => {
           const href = firstPageHref(group);
           const GroupLink = group.src ? "a" : DocsLink;
           const active = group.group === currentGroup.group;
 
           return (
-            <DropdownMenuItem
+            <Dropdown.Item
               aria-current={active ? "page" : undefined}
               className="min-h-7 gap-2 rounded-md px-2 text-sm text-foreground/85 data-highlighted:bg-foreground/[0.055] data-highlighted:text-foreground"
               disabled={!href}
@@ -76,10 +71,10 @@ export function HeyoNavigationTabs({ currentPath, navigation }: TabsProps) {
               {active ? (
                 <CheckGlyph className="size-3.5 shrink-0 text-foreground" />
               ) : null}
-            </DropdownMenuItem>
+            </Dropdown.Item>
           );
         })}
-      </DropdownMenuContent>
-    </DropdownMenu>
+      </Dropdown.Content>
+    </Dropdown>
   );
 }

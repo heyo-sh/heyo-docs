@@ -21,7 +21,7 @@ export interface HeyoDocsAstroIntegration {
  *
  * Astro uses Vite internally, but exposing that implementation only through
  * this entrypoint keeps an Astro application's framework glue separate from
- * direct Vite and Next.js integrations.
+ * direct Vite integration.
  */
 export function heyoDocsAstro(
   options: HeyoDocsViteOptions,

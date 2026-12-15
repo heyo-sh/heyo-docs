@@ -2,17 +2,11 @@
 
 import { useEffect, useMemo, useState } from "react";
 
-import { Badge } from "../../../components/ui/badge";
+import { Badge } from "@heyo-sh/heyo-ui/components/badge";
 import { Button } from "../../../components/ui/button";
-import { Input } from "../../../components/ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "../../../components/ui/select";
-import { Textarea } from "../../../components/ui/textarea";
+import { Input } from "@heyo-sh/heyo-ui/components/input";
+import { Select } from "@heyo-sh/heyo-ui/components/select";
+import { Textarea } from "@heyo-sh/heyo-ui/components/textarea";
 import { openApiEndpointDataPath } from "../../../openapi";
 import type {
   OpenApiEndpoint,
@@ -194,7 +188,7 @@ function Response({ response }: { response: ResponseState }) {
       ) : response.kind === "error" ? (
         <Properties className="mb-0 mt-3">
           <Property
-            badges={<Badge variant="destructive">error</Badge>}
+            badges={<Badge variant="danger">error</Badge>}
             name="Request"
             showRequired={false}
           >
@@ -491,19 +485,19 @@ export function OpenApiPage({
                     onValueChange={(value) => setServer(value ?? "")}
                     value={server}
                   >
-                    <SelectTrigger
+                    <Select.Trigger
                       aria-label="API server"
                       className="h-10 px-3 text-sm"
                     >
-                      <SelectValue placeholder="Select an API server" />
-                    </SelectTrigger>
-                    <SelectContent>
+                      <Select.Value placeholder="Select an API server" />
+                    </Select.Trigger>
+                    <Select.Content>
                       {endpoint.servers.map((candidate) => (
-                        <SelectItem key={candidate} value={candidate}>
+                        <Select.Item key={candidate} value={candidate}>
                           {candidate}
-                        </SelectItem>
+                        </Select.Item>
                       ))}
-                    </SelectContent>
+                    </Select.Content>
                   </Select>
                 ) : (
                   <Input
@@ -563,7 +557,7 @@ export function OpenApiPage({
                   {endpoint.requestBody.contentType}
                 </Badge>
                 {endpoint.requestBody.required ? (
-                  <Badge className="rounded-md" variant="destructive">
+                  <Badge className="rounded-md" variant="danger">
                     required
                   </Badge>
                 ) : null}

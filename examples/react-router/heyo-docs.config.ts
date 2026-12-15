@@ -5,7 +5,6 @@ export default heyoDocs({
   title: "Heyo Docs example",
   description: "The thin React Router shell around the Heyo Docs runtime.",
   content: "./content",
-  theme: "grain",
   groups: [
     {
       group: "Documentation",

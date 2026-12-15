@@ -1,6 +1,5 @@
 import { z } from "zod";
 
-import { builtInThemeNames } from "./theme/names";
 import { buttonVariantNames } from "./components/ui/button-variants";
 import { adobeAnalyticsSchema } from "./integrations/analytics/adobe";
 import { amplitudeAnalyticsSchema } from "./integrations/analytics/amplitude";
@@ -284,7 +283,6 @@ const configSchema = z
       .string()
       .trim()
       .default("Clear, focused documentation for your project."),
-    theme: z.enum(builtInThemeNames).default("grain"),
     colors: z
       .object({
         primary: nonEmptyString.optional(),
@@ -391,7 +389,6 @@ export function validateConfig(config: UserHeyoDocsConfig): HeyoDocsConfig {
   return {
     title: parsed.title,
     description: parsed.description,
-    theme: parsed.theme,
     colors: parsed.colors,
     navigation: parsed.navigation,
     groups: parsed.groups,

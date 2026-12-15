@@ -4,7 +4,6 @@ import type { OpenApiEndpoint } from "@heyo-sh/heyo-docs/types";
 import { DEFAULT_THEME_STORAGE_KEY } from "@heyo-sh/heyo-docs/theme/script";
 import { ThemeProvider, useDocsTheme } from "@heyo-sh/heyo-docs/theme/provider";
 import { forwardRef } from "react";
-import { __HEYO_THEME_IDENTIFIER__ } from "@heyo-sh/heyo-docs/theme/__HEYO_THEME__";
 
 import { iconSet } from "../heyo-docs-icons";
 import { config } from "virtual:heyo-docs-config";
@@ -59,7 +58,6 @@ function DocsShell({
       openApiRequestUrl="/heyo-docs-internal/openapi-request"
       pages={pages}
       pathname={pathname}
-      theme={__HEYO_THEME_IDENTIFIER__}
     />
   );
 }

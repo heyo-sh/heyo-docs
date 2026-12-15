@@ -9,11 +9,8 @@ import {
   packageManagerRunCommand,
 } from "./package-manager";
 import { projectNameError } from "./project-name";
-import {
-  REACT_ROUTER_VERCEL_UNSUPPORTED_MESSAGE,
-  scaffoldProject,
-} from "./scaffold";
-import type { CreateOptions, Template } from "./types";
+import { scaffoldProject } from "./scaffold";
+import { deployments, templates, type CreateOptions } from "./types";
 
 export {
   detectPackageManager,
@@ -25,32 +22,14 @@ export { mergePackageJson, replacePlaceholders } from "./utils";
 export type * from "./types";
 
 const USAGE =
-  "Usage: create-heyo-docs [project-name] [--template react-router|next|astro] [--deployment cloudflare|vercel|later] [--theme grain|shade|moss|heyo] [--package-manager bun|pnpm|npm|yarn] [--no-install]";
+  "Usage: create-heyo-docs [project-name] [--template react-router|astro] [--deployment cloudflare|later] [--package-manager bun|pnpm|npm|yarn] [--no-install]";
 const TEMPLATE_OPTIONS = [
   { value: "react-router", label: "React Router" },
-  { value: "next", label: "Next.js" },
   { value: "astro", label: "Astro" },
 ];
 const DEPLOYMENT_OPTIONS = [
   { value: "cloudflare", label: "Cloudflare" },
-  { value: "vercel", label: "Vercel" },
   { value: "later", label: "Configure later" },
-];
-const THEME_OPTIONS = [
-  { value: "grain", label: "Grain" },
-  { value: "shade", label: "Shade" },
-  { value: "moss", label: "Moss" },
-  { value: "heyo", label: "Heyo" },
-  {
-    value: "dripper",
-    label: "Dripper — Soon",
-    hint: "Unavailable in this MVP",
-  },
-  {
-    value: "fixed-gear",
-    label: "Fixed Gear — Soon",
-    hint: "Unavailable in this MVP",
-  },
 ];
 const PACKAGE_MANAGER_OPTIONS = [
   { value: "bun", label: "bun" },
@@ -112,7 +91,6 @@ export function parseArguments(argv: string[]): {
     projectName: "",
     template: "react-router",
     deployment: "later",
-    theme: "grain",
     packageManager: detected.name,
     install: true,
   };
@@ -126,23 +104,9 @@ export function parseArguments(argv: string[]): {
     }
     explicit = true;
     if (value === "--template") {
-      options.template = readEnum(
-        argv[++index],
-        ["react-router", "next", "astro"] as const,
-        "template",
-      );
+      options.template = readEnum(argv[++index], templates, "template");
     } else if (value === "--deployment") {
-      options.deployment = readEnum(
-        argv[++index],
-        ["cloudflare", "vercel", "later"] as const,
-        "deployment",
-      );
-    } else if (value === "--theme") {
-      options.theme = readEnum(
-        argv[++index],
-        ["grain", "shade", "moss", "heyo"] as const,
-        "theme",
-      );
+      options.deployment = readEnum(argv[++index], deployments, "deployment");
     } else if (value === "--package-manager") {
       options.packageManager = readEnum(
         argv[++index],
@@ -173,18 +137,17 @@ async function askQuestions(defaults: CreateOptions): Promise<CreateOptions> {
     }),
   );
 
-  const template = await selectAvailable("Template", TEMPLATE_OPTIONS, [
-    "react-router",
-    "next",
-    "astro",
-  ] as const);
-  const deployment = await selectDeployment(template, defaults.deployment);
-  const theme = await selectAvailable("Theme", THEME_OPTIONS, [
-    "grain",
-    "shade",
-    "moss",
-    "heyo",
-  ] as const);
+  const template = await selectAvailable(
+    "Template",
+    TEMPLATE_OPTIONS,
+    templates,
+  );
+  const deployment = await selectAvailable(
+    "Deployment",
+    DEPLOYMENT_OPTIONS,
+    deployments,
+    defaults.deployment,
+  );
   const packageManager = await selectAvailable(
     "Package manager",
     PACKAGE_MANAGER_OPTIONS,
@@ -202,27 +165,9 @@ async function askQuestions(defaults: CreateOptions): Promise<CreateOptions> {
     projectName,
     template,
     deployment,
-    theme,
     packageManager,
     install,
   };
-}
-
-async function selectDeployment(
-  template: Template,
-  initialValue?: CreateOptions["deployment"],
-): Promise<CreateOptions["deployment"]> {
-  for (;;) {
-    const deployment = await selectAvailable(
-      "Deployment",
-      DEPLOYMENT_OPTIONS,
-      ["cloudflare", "vercel", "later"] as const,
-      initialValue,
-    );
-    if (template !== "react-router" || deployment !== "vercel")
-      return deployment;
-    p.log.warn(REACT_ROUTER_VERCEL_UNSUPPORTED_MESSAGE);
-  }
 }
 
 async function selectAvailable<T extends string>(
@@ -231,13 +176,10 @@ async function selectAvailable<T extends string>(
   available: readonly T[],
   initialValue?: T,
 ): Promise<T> {
-  for (;;) {
-    const answer = promptValue(
-      await p.select<string>({ message, options, initialValue }),
-    );
-    if (isOneOf(answer, available)) return answer;
-    p.log.warn("That option is planned but not available in this MVP.");
-  }
+  const answer = promptValue(
+    await p.select<string>({ message, options, initialValue }),
+  );
+  return readEnum(answer, available, message);
 }
 
 function promptValue(value: string | symbol): string;

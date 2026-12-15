@@ -37,13 +37,13 @@ describe("content paths", () => {
     ).toEqual([{ id: "a-heading", title: "A heading", depth: 2 }]);
     expect(
       tableOfContentsFromMdx(
-        "## React Router\n### Create a project\n### Manual setup\n## Next.js\n### Create a project\n### Manual setup",
+        "## React Router\n### Create a project\n### Manual setup\n## Astro\n### Create a project\n### Manual setup",
       ),
     ).toEqual([
       { id: "react-router", title: "React Router", depth: 2 },
       { id: "create-a-project", title: "Create a project", depth: 3 },
       { id: "manual-setup", title: "Manual setup", depth: 3 },
-      { id: "next-js", title: "Next.js", depth: 2 },
+      { id: "astro", title: "Astro", depth: 2 },
       { id: "create-a-project-1", title: "Create a project", depth: 3 },
       { id: "manual-setup-1", title: "Manual setup", depth: 3 },
     ]);

@@ -1,6 +1,6 @@
 # Heyo Docs
 
-The themeable documentation runtime behind Heyo Docs sites. It provides MDX content, navigation, search, OpenAPI reference pages, and SEO utilities for React Router, Next.js, and Astro.
+The documentation runtime behind Heyo Docs sites, built on [heyo-ui](https://github.com/heyo-sh/heyo-ui). It provides MDX content, navigation, search, OpenAPI reference pages, and SEO utilities for React Router and Astro.
 
 ## Get started
 
@@ -45,9 +45,9 @@ runtime capabilities from their domain entrypoints:
 
 - `@heyo-sh/heyo-docs/config` — configuration validation
 - `@heyo-sh/heyo-docs/model` and `/navigation` — documentation model and routes
-- `@heyo-sh/heyo-docs/seo` — framework-neutral metadata, JSON-LD, breadcrumbs and sitemaps; `/seo/next` and `/seo/react-router` provide framework adapters
+- `@heyo-sh/heyo-docs/seo` — framework-neutral metadata, JSON-LD, breadcrumbs and sitemaps; `/seo/react-router` adapts them for React Router
 - `@heyo-sh/heyo-docs/openapi` and `/openapi/request` — OpenAPI model and edge-safe request handler
-- `@heyo-sh/heyo-docs/next`, `/next/plugins`, `/astro`, `/vite`, `/node` — build and framework adapters
+- `@heyo-sh/heyo-docs/astro`, `/vite`, `/node` — build and framework adapters
 - `@heyo-sh/heyo-docs/theme/provider`, `/theme/script`, `/llm`, `/rss`, `/search`, `/mdx`, `/link`, `/types`
 
 ## Minimum configuration

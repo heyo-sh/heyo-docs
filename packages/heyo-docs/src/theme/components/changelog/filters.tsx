@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge } from "../../../components/ui/badge";
+import { Badge } from "@heyo-sh/heyo-ui/components/badge";
 import { Button } from "../../../components/ui/button";
 
 interface ChangelogFiltersProps {
@@ -77,7 +77,7 @@ export function ChangelogFilters({
             >
               <Badge
                 className="h-6 cursor-pointer rounded-full px-2.5 text-xs transition-colors"
-                variant={selected ? "default" : "outline"}
+                variant={selected ? "brand" : "outline"}
               >
                 {tag}
               </Badge>

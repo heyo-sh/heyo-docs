@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-import { ScrollArea } from "../../components/ui/scroll-area";
+import { ScrollArea } from "@heyo-sh/heyo-ui/components/scroll-area";
 import type { LayoutProps } from "../../types";
 import { documentationScrollAreaId } from "../components/documentation/scroll";
 
@@ -17,8 +17,15 @@ export function HeyoLayout({
   topNavigation,
 }: LayoutProps) {
   const colorVariables: CSSProperties & Record<string, string> = {
-    ...(colors.primary ? { "--primary": colors.primary } : {}),
-    ...(colors.secondary ? { "--secondary": colors.secondary } : {}),
+    ...(colors.primary
+      ? { "--primary": colors.primary, "--color-heyo-brand": colors.primary }
+      : {}),
+    ...(colors.secondary
+      ? {
+          "--secondary": colors.secondary,
+          "--color-heyo-control": colors.secondary,
+        }
+      : {}),
   };
 
   return (

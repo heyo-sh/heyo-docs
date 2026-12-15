@@ -282,8 +282,7 @@ test("renders interactive component shells during SSR", () => {
   expect(html).toContain("justify-end");
   expect(html).toContain('href="https://example.com"');
   expect(html).toContain('rel="noreferrer"');
-  expect(html).toContain("h-8 gap-1 px-2.5");
-  expect(html).toContain("border-border hover:bg-input/50");
+  expect(html).toContain('data-variant="outline"');
   expect(html).toContain("Useful content");
   expect(html).toContain('data-slot="mdx-image"');
   expect(html).toContain("An explanatory caption");

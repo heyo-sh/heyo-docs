@@ -6,20 +6,11 @@ import {
   type ComponentType,
   type ReactNode,
 } from "react";
-import type { VariantProps } from "class-variance-authority";
 
-import {
-  Tabs as TabsPrimitive,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "../../../components/ui/tabs";
-import { ScrollArea } from "../../../components/ui/scroll-area";
-import { Badge } from "../../../components/ui/badge";
-import {
-  Button as ButtonPrimitive,
-  buttonVariants,
-} from "../../../components/ui/button";
+import { Tabs as TabsPrimitive } from "@heyo-sh/heyo-ui/components/tabs";
+import { ScrollArea } from "@heyo-sh/heyo-ui/components/scroll-area";
+import { Badge } from "@heyo-sh/heyo-ui/components/badge";
+import { Button as ButtonPrimitive } from "../../../components/ui/button";
 import {
   HoverCard,
   HoverCardContent,
@@ -102,11 +93,10 @@ type MdxButtonProps = WithChildren &
   Omit<
     ComponentProps<typeof ButtonPrimitive>,
     "children" | "nativeButton" | "render"
-  > &
-  VariantProps<typeof buttonVariants> & {
+  > & {
     /** Positions the button within the documentation column. */
     align?: "left" | "center" | "right";
-    /** Makes the button a link while preserving the shadcn button styles. */
+    /** Makes the button a link while preserving the heyo-ui button styles. */
     href?: string;
     rel?: string;
     target?: string;
@@ -118,7 +108,7 @@ const mdxButtonAlignments = {
   right: "justify-end",
 } as const;
 
-/** A shadcn-styled MDX button with optional link support and alignment. */
+/** A heyo-ui MDX button with optional link support and alignment. */
 function MdxButton({
   align = "left",
   children,
@@ -182,7 +172,7 @@ function HighlightedCode({
   return (
     <ScrollArea
       className={cn("bg-muted/50", className)}
-      scrollbarOrientation="horizontal"
+      orientation="horizontal"
     >
       <div dangerouslySetInnerHTML={{ __html: html }} />
     </ScrollArea>
@@ -277,6 +267,7 @@ function MdxCodeBlockGroup({
 
   return (
     <TabsPrimitive
+      variant={variant === "default" ? "segmented" : "line"}
       className={cn(
         "not-prose my-5 w-full gap-0 rounded-xl bg-muted/50",
         className,
@@ -285,22 +276,19 @@ function MdxCodeBlockGroup({
       value={value}
     >
       <div className="flex min-h-9 items-center gap-3 px-3 text-xs text-muted-foreground">
-        <TabsList
-          className="relative z-10 -mb-px -ml-1.5 bg-muted/50"
-          variant={variant}
-        >
+        <TabsPrimitive.List className="relative z-10 -mb-px -ml-1.5 bg-muted/50">
           {items.map(({ label, value }) => (
-            <TabsTrigger key={value} value={value}>
+            <TabsPrimitive.Tab key={value} value={value}>
               {label}
-            </TabsTrigger>
+            </TabsPrimitive.Tab>
           ))}
-        </TabsList>
+        </TabsPrimitive.List>
         <div className="ml-auto">
           <CopyButton source={activeSource} />
         </div>
       </div>
       {items.map(({ block, value }) => (
-        <TabsContent key={value} value={value}>
+        <TabsPrimitive.Panel key={value} value={value}>
           <div
             className="heyo-docs-code"
             data-line-numbers={block.props.showLineNumbers || undefined}
@@ -315,7 +303,7 @@ function MdxCodeBlockGroup({
               source={textFromNode(block.props.children).replace(/\n$/, "")}
             />
           </div>
-        </TabsContent>
+        </TabsPrimitive.Panel>
       ))}
     </TabsPrimitive>
   );
@@ -1094,7 +1082,7 @@ export function Property({
       <div className="flex flex-wrap items-center gap-2 font-mono text-sm leading-5">
         <span className="font-semibold text-primary">{name}</span>
         {type ? (
-          <Badge className="rounded-md px-2 font-medium" variant="secondary">
+          <Badge className="rounded-md px-2 font-medium" variant="neutral">
             {type}
           </Badge>
         ) : null}
@@ -1106,7 +1094,7 @@ export function Property({
                 ? "bg-destructive/10 text-destructive hover:bg-destructive/15"
                 : "bg-muted text-muted-foreground hover:bg-muted/80",
             )}
-            variant={required ? "destructive" : "secondary"}
+            variant={required ? "danger" : "neutral"}
           >
             {required ? "required" : "optional"}
           </Badge>

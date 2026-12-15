@@ -1,29 +1,8 @@
-@import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
-
-@source "./";
-@source "../components";
-
+@import "@heyo-sh/heyo-ui/styles.css";
+@source "../../";
 @custom-variant dark (&:is(.dark *));
 
-/*
- * Heyo — the console theme.
- *
- * It carries the heyo-ui design language into documentation:
- *
- * 1. Monochrome accent. `--primary` is the inverse of the page — near-black on
- *    light, near-white on dark — so hue is left to mean exactly one thing:
- *    status. A blue primary button competes with a blue callout for the same
- *    glance; an ink-coloured one never does.
- * 2. Flat surfaces. The sidebar shares the page fill instead of floating on its
- *    own tint; separation is a single hairline.
- * 3. Translucent edges. A solid grey line has to be re-picked for every surface
- *    it might sit on, a translucent one is correct on all of them.
- * 4. Dense type. 12 / 13 / 14 / 16px, with hierarchy coming from weight and
- *    colour rather than size.
- */
-
+/* Docs utilities and MDX share the same semantic tokens as heyo-ui controls. */
 @theme inline {
   --font-heading: var(--font-sans);
   --font-sans: var(--heyo-docs-font-family);
@@ -36,11 +15,6 @@
   --color-sidebar-primary: var(--sidebar-primary);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -59,54 +33,6 @@
   --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
-
-  /*
-   * Depth is a hairline plus a whisper of drop. The tint flips with the colour
-   * mode, so the shadows have to stay inline: a `.dark` override of
-   * `--heyo-docs-shadow-*` then reaches every utility.
-   */
-  --shadow-2xs: 0 1px 1px var(--heyo-docs-shadow-weak);
-  --shadow-xs: 0 1px 1px var(--heyo-docs-shadow-weak);
-  --shadow-sm: 0 1px 2px var(--heyo-docs-shadow);
-  --shadow-md:
-    0 2px 6px var(--heyo-docs-shadow), 0 1px 2px var(--heyo-docs-shadow-weak);
-  --shadow-lg:
-    0 8px 28px var(--heyo-docs-shadow-strong), 0 2px 6px var(--heyo-docs-shadow);
-  --shadow-xl:
-    0 16px 48px var(--heyo-docs-shadow-strong),
-    0 4px 10px var(--heyo-docs-shadow);
-}
-
-@theme {
-  /*
-   * Dense first. Most of the interface sits on `base`; hierarchy comes from
-   * weight and colour, never from another size.
-   */
-  --text-xs: 12px;
-  --text-xs--line-height: 1.3333;
-  --text-sm: 13px;
-  --text-sm--line-height: 1.5385;
-  --text-base: 14px;
-  --text-base--line-height: 1.5;
-  --text-lg: 16px;
-  --text-lg--line-height: 1.5;
-  --text-xl: 18px;
-  --text-xl--line-height: 1.4444;
-  --text-2xl: 22px;
-  --text-2xl--line-height: 1.2727;
-  --text-3xl: 28px;
-  --text-3xl--line-height: 1.2143;
-  --text-4xl: 34px;
-  --text-4xl--line-height: 1.1765;
-
-  --ease-heyo: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 :root {
@@ -117,93 +43,32 @@
     "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas,
     "Liberation Mono", monospace;
 
-  color-scheme: light;
-
-  /* Page fill. The sidebar deliberately shares it. */
-  --background: #fafafa;
-  --foreground: #1a1a1e;
-  /* Secondary surface: cards, tables, the search field. */
-  --card: #ffffff;
-  --card-foreground: #09090b;
-  --popover: #ffffff;
-  --popover-foreground: #1a1a1e;
-  /* Ink, not a hue. */
-  --primary: #18181b;
-  --primary-foreground: #fafafa;
-  --secondary: #f4f4f5;
-  --secondary-foreground: #18181b;
-  --muted: #f1f1f2;
-  --muted-foreground: #71717a;
-  --accent: #f4f4f5;
-  --accent-foreground: #09090b;
-  --destructive: #dc2626;
-  /* Translucent edges: one value that is correct on every surface. */
-  --border: oklch(0% 0 0 / 0.1);
-  --input: oklch(0% 0 0 / 0.14);
-  --ring: #18181b;
-  --chart-1: #18181b;
-  --chart-2: #52525b;
-  --chart-3: #71717a;
-  --chart-4: #a1a1aa;
-  --chart-5: #d4d4d8;
-  --radius: 0.5rem;
-  --sidebar: #fafafa;
-  --sidebar-foreground: #1a1a1e;
-  --sidebar-primary: #18181b;
-  --sidebar-primary-foreground: #fafafa;
-  --sidebar-accent: #f1f1f2;
-  --sidebar-accent-foreground: #09090b;
-  --sidebar-border: oklch(0% 0 0 / 0.1);
-  --sidebar-ring: #18181b;
-
-  --heyo-docs-shadow-weak: oklch(0% 0 0 / 0.04);
-  --heyo-docs-shadow: oklch(0% 0 0 / 0.07);
-  --heyo-docs-shadow-strong: oklch(0% 0 0 / 0.1);
-}
-
-/*
- * The dark ramp is flat on purpose and anchored on #0a0a0a. Panels do not get
- * lighter as they nest; a hairline says where one surface ends and the next
- * begins.
- */
-.dark {
-  color-scheme: dark;
-
-  --background: #0a0a0a;
-  --foreground: #ededed;
-  --card: #111111;
-  --card-foreground: #fafafa;
-  --popover: #161616;
-  --popover-foreground: #ededed;
-  --primary: #fafafa;
-  --primary-foreground: #18181b;
-  --secondary: #18181b;
-  --secondary-foreground: #fafafa;
-  --muted: #17171a;
-  --muted-foreground: #a1a1aa;
-  --accent: #1f1f22;
-  --accent-foreground: #fafafa;
-  --destructive: #f7796d;
-  --border: oklch(100% 0 0 / 0.09);
-  --input: oklch(100% 0 0 / 0.13);
-  --ring: #e4e4e7;
-  --chart-1: #fafafa;
-  --chart-2: #d4d4d8;
-  --chart-3: #a1a1aa;
-  --chart-4: #71717a;
-  --chart-5: #3f3f46;
-  --sidebar: #0a0a0a;
-  --sidebar-foreground: #ededed;
-  --sidebar-primary: #fafafa;
-  --sidebar-primary-foreground: #18181b;
-  --sidebar-accent: #17171a;
-  --sidebar-accent-foreground: #fafafa;
-  --sidebar-border: oklch(100% 0 0 / 0.09);
-  --sidebar-ring: #e4e4e7;
-
-  --heyo-docs-shadow-weak: oklch(0% 0 0 / 0.3);
-  --heyo-docs-shadow: oklch(0% 0 0 / 0.4);
-  --heyo-docs-shadow-strong: oklch(0% 0 0 / 0.55);
+  --background: var(--color-heyo-canvas);
+  --card: var(--color-heyo-base);
+  --popover: var(--color-heyo-overlay);
+  --primary: var(--color-heyo-brand);
+  --primary-foreground: var(--color-heyo-on-brand);
+  --secondary: var(--color-heyo-control);
+  --muted: var(--color-heyo-recessed);
+  --accent: var(--color-heyo-tint);
+  --destructive: var(--color-heyo-danger);
+  --border: var(--color-heyo-hairline);
+  --input: var(--color-heyo-line);
+  --ring: var(--color-heyo-focus);
+  --sidebar: var(--color-heyo-sidebar);
+  --sidebar-accent: var(--color-heyo-tint);
+  --sidebar-border: var(--color-heyo-hairline);
+  --sidebar-primary: var(--color-heyo-brand);
+  --sidebar-ring: var(--color-heyo-focus);
+  --foreground: var(--text-color-heyo-default);
+  --muted-foreground: var(--text-color-heyo-subtle);
+  --card-foreground: var(--text-color-heyo-strong);
+  --popover-foreground: var(--text-color-heyo-default);
+  --secondary-foreground: var(--text-color-heyo-default);
+  --accent-foreground: var(--text-color-heyo-strong);
+  --sidebar-foreground: var(--text-color-heyo-default);
+  --sidebar-accent-foreground: var(--text-color-heyo-strong);
+  --sidebar-primary-foreground: var(--text-color-heyo-inverse);
 }
 
 @layer base {

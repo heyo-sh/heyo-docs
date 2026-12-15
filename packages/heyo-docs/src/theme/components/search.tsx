@@ -9,8 +9,8 @@ import {
   useState,
 } from "react";
 
-import { Dialog, DialogContent, DialogTitle } from "../../components/ui/dialog";
-import { Input } from "../../components/ui/input";
+import { Dialog } from "@heyo-sh/heyo-ui/components/dialog";
+import { Input } from "@heyo-sh/heyo-ui/components/input";
 import { cn } from "../../lib/utils";
 import {
   createSearchIndex,
@@ -57,21 +57,11 @@ function highlightText(text: string, query: string): ReactNode {
 
 export function DocumentationSearch({
   pages,
-  trigger = "button",
   triggerClassName,
   triggerContent,
 }: SearchProps & {
-  trigger?: "button" | "input";
-  /** Theme-specific presentation for the trigger. */
-  triggerClassName?: string;
-  /**
-   * Replaces the button trigger's contents for themes that draw their own
-   * affordance. A button is the accessible shape for something that opens a
-   * dialog, and unlike the read-only input it does not keep a focus ring after
-   * the dialog closes: browsers always treat a focused text field as
-   * keyboard-focused, so restoring focus to one parks a ring on it.
-   */
-  triggerContent?: ReactNode;
+  triggerClassName: string;
+  triggerContent: ReactNode;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const resultRefs = useRef<Array<HTMLAnchorElement | null>>([]);
@@ -155,51 +145,22 @@ export function DocumentationSearch({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      {trigger === "input" ? (
-        <Input
-          aria-keyshortcuts="Control+K Meta+K"
-          aria-label="Search documentation"
-          className={cn(
-            "h-8 cursor-pointer border-0 bg-secondary px-3 text-xs shadow-none focus-visible:border-0 focus-visible:ring-0 dark:bg-secondary",
-            triggerClassName,
-          )}
-          onClick={() => setOpen(true)}
-          onKeyDown={(event) => {
-            if (event.key !== "Enter" && event.key !== " ") return;
-            event.preventDefault();
-            setOpen(true);
-          }}
-          placeholder="Search documentation..."
-          readOnly
-        />
-      ) : (
-        <button
-          aria-keyshortcuts="Control+K Meta+K"
-          aria-label="Search documentation"
-          className={cn(
-            "flex h-10 w-full items-center gap-2 px-4 text-sm text-foreground/60 transition-colors hover:bg-foreground/[0.03] hover:text-foreground",
-            triggerClassName,
-          )}
-          onClick={() => setOpen(true)}
-          type="button"
-        >
-          {triggerContent ?? (
-            <>
-              <Icon className="size-4 shrink-0" name="search" />
-              <span className="min-w-0 flex-1 text-left">Search</span>
-              <kbd className="hidden rounded border border-foreground/10 bg-muted px-1.5 py-0.5 font-mono text-[0.625rem] text-muted-foreground sm:inline">
-                ⌘ K
-              </kbd>
-            </>
-          )}
-        </button>
-      )}
-      <DialogContent
+      <Dialog.Trigger
+        aria-keyshortcuts="Control+K Meta+K"
+        aria-label="Search documentation"
+        className={cn(
+          "flex h-10 w-full items-center gap-2 px-4 text-sm text-foreground/60 transition-colors hover:bg-foreground/[0.03] hover:text-foreground",
+          triggerClassName,
+        )}
+      >
+        {triggerContent}
+      </Dialog.Trigger>
+      <Dialog.Content
         className="gap-0 overflow-hidden p-0 text-foreground shadow-xl sm:max-w-xl"
         onKeyDownCapture={onSearchKeyDown}
-        showCloseButton={false}
+        hideClose
       >
-        <DialogTitle className="sr-only">Search documentation</DialogTitle>
+        <Dialog.Title className="sr-only">Search documentation</Dialog.Title>
         <div className="flex items-center gap-3 border-b border-border px-4 py-3.5 sm:px-5">
           <span className="shrink-0 text-muted-foreground">
             <Icon className="size-4" name="search" />
@@ -344,7 +305,7 @@ export function DocumentationSearch({
             <span className="font-semibold text-foreground">ZBSearch</span>
           </a>
         </footer>
-      </DialogContent>
+      </Dialog.Content>
     </Dialog>
   );
 }

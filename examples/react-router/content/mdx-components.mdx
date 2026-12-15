@@ -9,7 +9,7 @@ Every component below is available without an import. The examples show every vi
 
 ## Button
 
-`Button` uses the same shadcn component as the theme. It accepts `variant` and `size`, and uses `href` when the button should navigate. Use `align="left"`, `"center"`, or `"right"` to position it in the documentation column. Available variants are `primary`, `secondary`, `outline`, `ghost`, `destructive`, `link`, and `icon`; sizes are `xs`, `sm`, `default`, and `lg`.
+`Button` uses the same heyo-ui component as the rest of the site. It accepts `variant` and `size`, and uses `href` when the button should navigate. Use `align="left"`, `"center"`, or `"right"` to position it in the documentation column. Available variants are `primary`, `secondary`, `outline`, `ghost`, `destructive`, `link`, and `icon`; sizes are `xs`, `sm`, `default`, and `lg`.
 
 <Button href="/getting-started" variant="primary" size="lg">
   Get started
@@ -171,7 +171,7 @@ export function CompactExample() {
   <Column title="Card column">
     The default card surface works well for grouped links.
   </Column>
-  <Column href="https://ui.shadcn.com" title="Linked card">
+  <Column href="https://heyo.sh" title="Linked card">
     This card is a link.
   </Column>
 </Columns>
@@ -199,35 +199,35 @@ export function CompactExample() {
   />
   <RelatedTopic
     icon="globe"
-    name="shadcn documentation"
-    src="https://ui.shadcn.com/docs/components/base/hover-card"
+    name="heyo-ui documentation"
+    src="https://github.com/heyo-sh/heyo-ui"
   />
 </RelatedTopics>
 
 ## Hover Card
 
-`HoverCard` is the shadcn Hover Card primitive. It opens instantly by default; pass `delay` or `closeDelay` to `HoverCardTrigger` when a particular preview needs different timing. Its trigger can sit directly in a sentence: hover or focus <HoverCard><HoverCardTrigger href="#hover-card">this inline link</HoverCardTrigger><HoverCardContent>Preview content without navigating away from the page.</HoverCardContent></HoverCard> to open it.
+`HoverCard` displays a preview using a heyo-ui popover. It opens instantly by default; pass `delay` or `closeDelay` to `HoverCardTrigger` when a particular preview needs different timing. Its trigger can sit directly in a sentence: hover or focus <HoverCard><HoverCardTrigger href="#hover-card">this inline link</HoverCardTrigger><HoverCardContent>Preview content without navigating away from the page.</HoverCardContent></HoverCard> to open it.
 
 <HoverCard>
   <HoverCardTrigger
-    href="https://github.com/shadcn-ui"
+    href="https://github.com/heyo-sh"
     target="_blank"
     rel="noreferrer"
     className="inline-flex font-medium underline underline-offset-4"
   >
-    <span>@shadcn</span>
+    <span>@heyo-sh</span>
   </HoverCardTrigger>
   <HoverCardContent className="w-80 p-4">
     <div className="flex justify-between gap-4">
       <img
-        src="https://github.com/shadcn-ui.png?size=96"
-        alt="shadcn"
+        src="https://github.com/heyo-sh.png?size=96"
+        alt="Heyo"
         width="48"
         height="48"
         className="size-12 rounded-full"
       />
       <div className="min-w-0 space-y-1.5">
-        <p className="font-semibold text-popover-foreground">shadcn/ui</p>
+        <p className="font-semibold text-popover-foreground">heyo-ui</p>
         <p className="text-muted-foreground">
           Beautifully designed components that you can copy, own, and build on.
         </p>
@@ -258,7 +258,7 @@ export function CompactExample() {
 
 `GitHub` only needs a GitHub URL in `href`; it fetches the public description, star count, and fork count in the browser. `simple` is the default one-card presentation. Use `inset` for a nested repository summary with the statistics below it.
 
-<GitHub href="https://github.com/shadcn-ui/ui" />
+<GitHub href="https://github.com/heyo-sh/heyo-ui" />
 
 <GitHub href="https://github.com/react/react" variant="inset" />
 
@@ -282,7 +282,7 @@ export function CompactExample() {
 
 ## Mermaid
 
-`Mermaid` renders client-side with the active shadcn color tokens. SVG is the default output; use `variant="ascii"` for Unicode terminal-style output.
+`Mermaid` renders client-side with the active heyo-ui color tokens. SVG is the default output; use `variant="ascii"` for Unicode terminal-style output.
 
 <Mermaid>{`flowchart LR
   Content --> Build
