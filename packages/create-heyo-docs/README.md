@@ -1,11 +1,11 @@
 # Create Heyo Docs
 
-Create a standalone, production-ready documentation site with Heyo Docs. Choose React Router, Next.js, or Astro, plus a built-in theme and deployment target.
+Create a standalone, production-ready documentation site with Heyo Docs. Choose React Router or Astro. Both use heyo-ui and can deploy to Cloudflare.
 
 ## Create a project
 
 Run the creator without arguments to choose the project directory, framework,
-deployment target, theme, and package manager interactively. It prints the
+deployment target and package manager interactively. It prints the
 appropriate `cd` and development-server commands when it finishes.
 
 ```bash
@@ -32,13 +32,12 @@ to check the output before deploying.
 Passing options makes the creator non-interactive; include a project-directory
 argument when using them in automation.
 
-| Option              | Values                           |
-| ------------------- | -------------------------------- |
-| `--template`        | `react-router`, `next`, `astro`  |
-| `--theme`           | `grain`, `shade`, `moss`, `heyo` |
-| `--deployment`      | `cloudflare`, `vercel`, `later`  |
-| `--package-manager` | `bun`, `pnpm`, `npm`, `yarn`     |
-| `--no-install`      | Skip dependency installation     |
+| Option              | Values                       |
+| ------------------- | ---------------------------- |
+| `--template`        | `react-router`, `astro`      |
+| `--deployment`      | `cloudflare`, `later`        |
+| `--package-manager` | `bun`, `pnpm`, `npm`, `yarn` |
+| `--no-install`      | Skip dependency installation |
 
 Read the [full documentation](https://heyo.sh) for configuration, content, components, framework integrations, and deployment.
 

@@ -1,17 +1,7 @@
 import { useId, type ReactNode } from "react";
 
-import {
-  Accordion as AccordionPrimitive,
-  AccordionContent,
-  AccordionItem as AccordionPrimitiveItem,
-  AccordionTrigger,
-} from "../../../../components/ui/accordion";
-import {
-  Tabs as TabsPrimitive,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "../../../../components/ui/tabs";
+import { Accordion as AccordionPrimitive } from "@heyo-sh/heyo-ui/components/accordion";
+import { Tabs as TabsPrimitive } from "@heyo-sh/heyo-ui/components/tabs";
 import {
   asElements,
   ComponentContent,
@@ -55,20 +45,24 @@ export function Tabs({
   const activeValue = defaultValueFrom(items, defaultValue);
 
   return (
-    <TabsPrimitive className="not-prose my-5 w-full" defaultValue={activeValue}>
-      <TabsList variant={variant}>
+    <TabsPrimitive
+      variant={variant === "default" ? "segmented" : "line"}
+      className="not-prose my-5 w-full"
+      defaultValue={activeValue}
+    >
+      <TabsPrimitive.List>
         {items.map(({ label, value }) => (
-          <TabsTrigger key={value} value={value}>
+          <TabsPrimitive.Tab key={value} value={value}>
             {label}
-          </TabsTrigger>
+          </TabsPrimitive.Tab>
         ))}
-      </TabsList>
+      </TabsPrimitive.List>
       {items.map(({ children: panelChildren, value }) => (
-        <TabsContent key={value} value={value}>
+        <TabsPrimitive.Panel key={value} value={value}>
           <ComponentContent className="rounded-lg border border-foreground/10 bg-card p-4 text-sm leading-6 text-foreground/80">
             {panelChildren}
           </ComponentContent>
-        </TabsContent>
+        </TabsPrimitive.Panel>
       ))}
     </TabsPrimitive>
   );
@@ -88,14 +82,16 @@ export function AccordionItem({
   const itemValue = value ?? `accordion-${generatedValue}`;
 
   return (
-    <AccordionPrimitiveItem value={itemValue}>
-      <AccordionTrigger className="px-4 py-3 text-sm">{title}</AccordionTrigger>
-      <AccordionContent>
+    <AccordionPrimitive.Item value={itemValue}>
+      <AccordionPrimitive.Trigger className="px-4 py-3 text-sm">
+        {title}
+      </AccordionPrimitive.Trigger>
+      <AccordionPrimitive.Content>
         <ComponentContent className="text-foreground/80 [&_p]:!m-0 [&_p+p]:!mt-4">
           {children}
         </ComponentContent>
-      </AccordionContent>
-    </AccordionPrimitiveItem>
+      </AccordionPrimitive.Content>
+    </AccordionPrimitive.Item>
   );
 }
 

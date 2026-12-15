@@ -38,6 +38,7 @@ function applyTheme(theme: DocsMode): ResolvedDocsTheme {
   const root = window.document.documentElement;
   root.classList.remove("light", "dark");
   root.classList.add(resolvedTheme);
+  root.dataset.mode = resolvedTheme;
   root.style.colorScheme = resolvedTheme;
   return resolvedTheme;
 }

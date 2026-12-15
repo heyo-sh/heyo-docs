@@ -26,7 +26,7 @@ without a framework-independent contract.
 3. Define validation, defaulting, and normalisation in `src/config.ts` with
    Zod. Reject unknown or unsafe values explicitly.
 4. Return the normalised value from `validateConfig()` and pass it to every
-   consumer that needs it: model creation, `DocsApp`, theme slots, Vite, Next,
+   consumer that needs it: model creation, `DocsApp`, the HEYO shell, Vite,
    Astro, and generated registries as applicable.
 5. Update templates and examples only when users must set the option. Existing
    projects must keep working through the default.

@@ -23,7 +23,6 @@ export default heyoDocs({
   title: "Heyo Docs example",
   description: "Guides and reference for Heyo Docs example.",
   content: "./content",
-  theme: "grain",
   mode: "system",
   branding: { name: "Heyo Docs example" },
 });`}
@@ -114,9 +113,7 @@ The drawer stays open while
 readers navigate between documentation pages and does not block the rest of the
 page.
 
-Its chrome follows the selected documentation theme. For example, `grain` uses
-a full-height right panel with a left border, while the other themes keep a
-floating panel treatment.
+The HEYO interface uses the same heyo-ui tokens in light and dark mode. Set `mode` to `light`, `dark`, or `system` to choose the initial appearance.
 
 ## Verify the result
 

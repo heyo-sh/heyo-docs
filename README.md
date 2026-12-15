@@ -20,14 +20,14 @@
 
 ## Heyo Docs
 
-A themeable documentation toolkit for React Router, Next.js, and Astro.
+A documentation toolkit built on [heyo-ui](https://github.com/heyo-sh/heyo-ui) for React Router and Astro.
 Create a standalone documentation site with MDX content, navigation, search,
 OpenAPI reference pages, and built-in SEO.
 
 ## Get started
 
 Start the creator and answer its questions about the project directory,
-framework, deployment target, theme, and package manager. When it finishes, it
+framework, deployment target, and package manager. When it finishes, it
 prints the exact commands for starting the development server.
 
 ```bash
@@ -45,9 +45,9 @@ bun create @heyo-sh/heyo-docs
 ```
 
 The creator works with pnpm, npm, Yarn, and Bun. It lets you choose React
-Router, Next.js, or Astro, plus a theme and deployment target.
+Router or Astro, and either scaffold a Cloudflare deployment or configure hosting later.
 
-For an existing application, follow the framework-specific guides for [React Router](https://heyo.sh/framework/react-router), [Next.js](https://heyo.sh/framework/nextjs), or [Astro](https://heyo.sh/framework/astro).
+For an existing application, follow the framework-specific guides for [React Router](https://heyo.sh/framework/react-router) or [Astro](https://heyo.sh/framework/astro).
 
 ## Minimum Configuration
 
@@ -60,7 +60,6 @@ export default heyoDocs({
   title: "Acme Docs",
   description: "Guides and API reference for Acme.",
   content: "content",
-  theme: "grain",
   siteUrl: "https://docs.acme.com/handbook",
   branding: { name: "Acme", logo: "/logo.svg" },
   navigation: [

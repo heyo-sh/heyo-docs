@@ -11,10 +11,6 @@ import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 
 import { heyoDocs as defineHeyoDocs } from "../src/config";
 import { DocsApp } from "../src/index";
-import { grainTheme } from "../src/theme/grain";
-import { heyoTheme } from "../src/theme/heyo";
-import { mossTheme } from "../src/theme/moss";
-import { shadeTheme } from "../src/theme/shade";
 import { PageNavigation } from "../src/theme/components/actions/navigation";
 import { OpenApiDescription } from "../src/theme/components/openapi/description";
 import type {
@@ -53,7 +49,6 @@ function breadcrumbMarkup(html: string) {
 test("renders the built-in theme components", () => {
   const html = renderToStaticMarkup(
     createElement(DocsApp, {
-      theme: grainTheme,
       config: heyoDocs({
         branding: { name: "Custom docs" },
         navigation: [{ label: "GitHub", href: "https://github.com/acme" }],
@@ -72,9 +67,7 @@ test("renders the built-in theme components", () => {
   );
 
   expect(html).toContain("Custom docs");
-  expect(html).toContain('data-slot="heyo-docs-logo"');
-  expect(html).not.toContain('data-slot="heyo-docs-logo-mark"');
-  expect(html).not.toContain('data-slot="heyo-docs-logo-wordmark"');
+  expect(html).toContain('aria-label="Custom docs"');
   expect(html).toContain("Guides");
   expect(html).toContain('aria-label="Breadcrumb"');
   expect(html).toContain('href="https://github.com/acme"');
@@ -92,7 +85,6 @@ test("resolves page actions beneath a path-prefixed documentation URL", () => {
   };
   const html = renderToStaticMarkup(
     createElement(DocsApp, {
-      theme: grainTheme,
       config: heyoDocs({ siteUrl: "https://example.com/heyo-docs" }),
       pages: [page],
       pathname: page.slug,
@@ -106,7 +98,6 @@ test("resolves page actions beneath a path-prefixed documentation URL", () => {
 test("can disable each page-level AI action without configuring AI chat", () => {
   const html = renderToStaticMarkup(
     createElement(DocsApp, {
-      theme: grainTheme,
       config: heyoDocs({
         ai: { copyForLLM: "disabled", openIn: "disabled" },
       }),
@@ -119,25 +110,9 @@ test("can disable each page-level AI action without configuring AI chat", () => 
   expect(html).not.toContain(">Open</button>");
 });
 
-test("renders Grain branding logos at the shared size and with dark-mode inversion", () => {
-  const html = renderToStaticMarkup(
-    createElement(DocsApp, {
-      theme: grainTheme,
-      config: heyoDocs({ branding: { logo: "/logo.svg" } }),
-      pages,
-      pathname: "/",
-    }),
-  );
-
-  expect(html).toContain(
-    '<img class="h-7 w-auto dark:invert" src="/logo.svg" alt=""/>',
-  );
-});
-
 test("renders an AI chat trigger without exposing server authentication", () => {
   const html = renderToStaticMarkup(
     createElement(DocsApp, {
-      theme: grainTheme,
       config: heyoDocs({
         ai: {
           chat: {
@@ -158,134 +133,9 @@ test("renders an AI chat trigger without exposing server authentication", () => 
   expect(html).not.toContain("server-only-authentication");
 });
 
-test("adapts the AI chat chrome to the selected theme", () => {
-  const html = renderToStaticMarkup(
-    createElement(DocsApp, {
-      theme: grainTheme,
-      config: heyoDocs({
-        ai: {
-          chat: {
-            provider: "openai",
-            model: "gpt-5-mini",
-            auth: { type: "api-key", token: "server-only-authentication" },
-          },
-        },
-        theme: "grain",
-      }),
-      iconSet,
-      pages,
-      pathname: "/",
-    }),
-  );
-
-  expect(html).toContain("rounded-none");
-  expect(html).toContain("border-foreground/5");
-});
-
-test("places Shade navigation controls in the header and uses native sidebar buttons", () => {
-  const html = renderToStaticMarkup(
-    createElement(DocsApp, {
-      theme: shadeTheme,
-      config: heyoDocs({
-        branding: { name: "Custom docs" },
-        footer: { github: "https://github.com/acme" },
-        groups: [
-          {
-            group: "Documentation",
-            sections: [{ pages: ["index"] }],
-          },
-          {
-            group: "Reference",
-            sections: [{ pages: ["reference"] }],
-          },
-        ],
-        navigation: [{ label: "Sign in", href: "https://example.com/sign-in" }],
-        theme: "shade",
-      }),
-      isDark: true,
-      pages: [
-        { ...pages[0]!, sourcePath: "index.mdx" },
-        {
-          ...pages[0]!,
-          slug: "/reference",
-          sourcePath: "reference.mdx",
-          title: "Reference page",
-        },
-      ],
-      pathname: "/",
-    }),
-  );
-
-  expect(html).toContain('aria-label="Documentation groups"');
-  expect(html).not.toContain('data-slot="dropdown-menu"');
-  expect(html).toContain('aria-label="Use light theme"');
-  expect(html).toContain("bg-secondary text-secondary-foreground");
-  expect(html).toContain(
-    "bg-gradient-to-b from-border/0 via-border to-border/0",
-  );
-  expect(html).toContain('aria-label="Documentation navigation" class="my-10"');
-  expect(html).toContain(
-    "h-8 cursor-pointer border-0 bg-secondary px-3 text-xs shadow-none",
-  );
-  expect(html.indexOf("aria-keyshortcuts")).toBeLessThan(
-    html.indexOf("https://example.com/sign-in"),
-  );
-});
-
-test("places Moss search and footer links in the sidebar with centered header tabs", () => {
-  const html = renderToStaticMarkup(
-    createElement(DocsApp, {
-      theme: mossTheme,
-      config: heyoDocs({
-        branding: { name: "Moss docs" },
-        colors: { primary: "#2f855a" },
-        footer: {
-          github: "https://github.com/acme",
-          website: "https://example.com",
-        },
-        groups: [
-          {
-            group: "Documentation",
-            sections: [{ section: "Start here", pages: ["index"] }],
-          },
-          {
-            group: "Reference",
-            sections: [{ pages: ["reference"] }],
-          },
-        ],
-        theme: "moss",
-      }),
-      isDark: true,
-      pages: [
-        { ...pages[0]!, sourcePath: "index.mdx" },
-        {
-          ...pages[0]!,
-          slug: "/reference",
-          sourcePath: "reference.mdx",
-          title: "Reference page",
-        },
-      ],
-      pathname: "/",
-    }),
-  );
-
-  expect(html).toContain('aria-label="Documentation groups"');
-  expect(html).toContain('aria-label="Search documentation"');
-  expect(html).toContain("rounded-lg border border-border bg-muted/45");
-  expect(html).toContain("before:bg-primary");
-  expect(html).toContain('aria-label="Website"');
-  expect(html).toContain('aria-label="GitHub"');
-  expect(html).toContain('aria-label="Use light theme"');
-  expect(html).toContain("--primary:#2f855a");
-  expect(html.indexOf('aria-label="Search documentation"')).toBeLessThan(
-    html.indexOf('aria-label="Website"'),
-  );
-});
-
 test("puts the Heyo group switcher and search in the sidebar head", () => {
   const html = renderToStaticMarkup(
     createElement(DocsApp, {
-      theme: heyoTheme,
       config: heyoDocs({
         branding: { name: "Heyo console" },
         footer: {
@@ -302,7 +152,6 @@ test("puts the Heyo group switcher and search in the sidebar head", () => {
             sections: [{ pages: ["reference"] }],
           },
         ],
-        theme: "heyo",
       }),
       isDark: true,
       pages: [
@@ -322,7 +171,7 @@ test("puts the Heyo group switcher and search in the sidebar head", () => {
   expect(html).not.toContain('data-slot="heyo-docs-logo"');
   expect(html).toContain("Heyo console");
   // The switcher is a select-shaped control rather than header tabs.
-  expect(html).toContain('data-slot="dropdown-menu-trigger"');
+  expect(html).toContain('aria-haspopup="menu"');
   expect(html).toContain('aria-label="Documentation groups"');
   expect(html).toContain('aria-label="Search documentation"');
   // The search affordance is a button: a read-only input would keep a focus
@@ -344,7 +193,6 @@ test("puts the Heyo group switcher and search in the sidebar head", () => {
 test("omits the Heyo group switcher and sidebar footer when they would say nothing", () => {
   const html = renderToStaticMarkup(
     createElement(DocsApp, {
-      theme: heyoTheme,
       config: heyoDocs({
         branding: { name: "Heyo console" },
         groups: [
@@ -353,7 +201,6 @@ test("omits the Heyo group switcher and sidebar footer when they would say nothi
             sections: [{ section: "Start here", pages: ["index"] }],
           },
         ],
-        theme: "heyo",
       }),
       pages: [{ ...pages[0]!, sourcePath: "index.mdx" }],
       pathname: "/",
@@ -429,7 +276,6 @@ test("renders registered custom components from compiled MDX in documentation an
 
   const documentationHtml = renderToStaticMarkup(
     createElement(DocsApp, {
-      theme: grainTheme,
       config,
       mdxComponents,
       pages: [documentationPage, changelogPage],
@@ -438,7 +284,6 @@ test("renders registered custom components from compiled MDX in documentation an
   );
   const changelogHtml = renderToStaticMarkup(
     createElement(DocsApp, {
-      theme: grainTheme,
       config,
       mdxComponents,
       pages: [documentationPage, changelogPage],
@@ -455,7 +300,6 @@ test("renders registered custom components from compiled MDX in documentation an
 test("uses a Sheet for mobile navigation while keeping the desktop sidebar separate", () => {
   const html = renderToStaticMarkup(
     createElement(DocsApp, {
-      theme: grainTheme,
       config: heyoDocs({
         groups: [
           {
@@ -469,19 +313,15 @@ test("uses a Sheet for mobile navigation while keeping the desktop sidebar separ
     }),
   );
 
-  expect(html).toContain('data-slot="sheet-trigger"');
+  expect(html).toContain('aria-haspopup="dialog"');
   expect(html).toContain('aria-label="Open documentation navigation"');
-  expect(html).toContain('class="hidden min-w-0 flex-1 lg:flex"');
-  expect(html).toContain(
-    'class="hidden min-h-0 lg:block heyo-docs-enter heyo-docs-enter--navigation"',
-  );
+  expect(html).toContain('aria-label="Documentation navigation"');
   expect(html).toContain('id="heyo-docs-content-scroll-area"');
 });
 
-test("renders unsectioned pages directly in the Grain sidebar", () => {
+test("renders unsectioned pages directly in the Heyo sidebar", () => {
   const html = renderToStaticMarkup(
     createElement(DocsApp, {
-      theme: grainTheme,
       config: heyoDocs({
         groups: [
           {
@@ -497,8 +337,7 @@ test("renders unsectioned pages directly in the Grain sidebar", () => {
   const breadcrumb = breadcrumbMarkup(html);
 
   expect(html).toContain('href="/"');
-  expect(html).toContain('style="padding-left:1rem"');
-  expect(html).not.toContain('data-slot="collapsible-trigger"');
+  expect(html).not.toContain('class="group/section min-w-0"');
   expect(breadcrumb).toContain("Documentation");
   expect(breadcrumb).toContain("Home");
 });
@@ -508,7 +347,6 @@ test("renders the configured icon beside an individual documentation page", () =
     createElement("svg", { "data-page-icon": "true", ...props });
   const html = renderToStaticMarkup(
     createElement(DocsApp, {
-      theme: grainTheme,
       config: heyoDocs({
         groups: [
           {
@@ -540,38 +378,34 @@ test("renders the configured icon beside an individual documentation page", () =
   expect(html).toContain('aria-current="page"');
 });
 
-test("renders configured group icons in every theme's group navigation", () => {
+test("renders configured group icons in group navigation", () => {
   const GroupIcon: IconComponent = (props) =>
     createElement("svg", { "data-group-icon": "true", ...props });
 
-  for (const theme of ["grain", "shade", "moss", "heyo"] as const) {
-    const html = renderToStaticMarkup(
-      createElement(DocsApp, {
-        theme: grainTheme,
-        config: heyoDocs({
-          groups: [
-            {
-              group: "Documentation",
-              icon: "book",
-              sections: [{ pages: ["index"] }],
-            },
-          ],
-          theme,
-        }),
-        iconSet: { book: GroupIcon },
-        pages: [{ ...pages[0]!, sourcePath: "index.mdx" }],
-        pathname: "/",
+  const html = renderToStaticMarkup(
+    createElement(DocsApp, {
+      config: heyoDocs({
+        groups: [
+          {
+            group: "Documentation",
+            icon: "book",
+            sections: [{ pages: ["index"] }],
+          },
+          { group: "Community", src: "https://example.com" },
+        ],
       }),
-    );
+      iconSet: { book: GroupIcon },
+      pages: [{ ...pages[0]!, sourcePath: "index.mdx" }],
+      pathname: "/",
+    }),
+  );
 
-    expect(html).toContain('data-group-icon="true"');
-  }
+  expect(html).toContain('data-group-icon="true"');
 });
 
 test("renders external documentation groups as regular links", () => {
   const html = renderToStaticMarkup(
     createElement(DocsApp, {
-      theme: grainTheme,
       config: heyoDocs({
         groups: [
           {
@@ -584,7 +418,6 @@ test("renders external documentation groups as regular links", () => {
             sections: [{ pages: ["index"] }],
           },
         ],
-        theme: "shade",
       }),
       pages: [{ ...pages[0]!, sourcePath: "index.mdx" }],
       pathname: "/",
@@ -608,7 +441,6 @@ test("uses the host router link for internal documentation navigation", () => {
   };
   const html = renderToStaticMarkup(
     createElement(DocsApp, {
-      theme: grainTheme,
       config: heyoDocs({
         groups: [
           {
@@ -632,7 +464,7 @@ test("uses the host router link for internal documentation navigation", () => {
   expect(html).toContain('href="/guides/installation"');
 });
 
-test("renders nested sections in the Grain sidebar and breadcrumbs", () => {
+test("renders nested sections in the Heyo sidebar and breadcrumbs", () => {
   const nestedPage = {
     ...pages[0]!,
     slug: "/guides/deploy",
@@ -641,7 +473,6 @@ test("renders nested sections in the Grain sidebar and breadcrumbs", () => {
   };
   const html = renderToStaticMarkup(
     createElement(DocsApp, {
-      theme: grainTheme,
       config: heyoDocs({
         groups: [
           {
@@ -673,7 +504,7 @@ test("renders nested sections in the Grain sidebar and breadcrumbs", () => {
 
   expect(html).toContain("Advanced");
   expect(html).toContain("Deployment");
-  expect(html).toContain('style="padding-left:1.75rem"');
+  expect(html).toContain('href="/guides/deploy"');
   expect(breadcrumb).toContain("Guides");
   expect(breadcrumb).toContain("Advanced");
   expect(breadcrumb).toContain("Deployment");
@@ -683,7 +514,6 @@ test("renders nested sections in the Grain sidebar and breadcrumbs", () => {
 test("renders declarative header navigation as Button links", () => {
   const html = renderToStaticMarkup(
     createElement(DocsApp, {
-      theme: grainTheme,
       config: heyoDocs({
         navigation: [
           { label: "Status", href: "/status" },
@@ -698,11 +528,9 @@ test("renders declarative header navigation as Button links", () => {
 
   expect(html).toContain('href="/status"');
   expect(html).toContain("Status");
-  expect(html).toContain("text-primary underline-offset-4 hover:underline");
+  expect(html).toContain('data-variant="link"');
   expect(html).toContain('href="/sign-in"');
-  expect(html).toContain(
-    "bg-primary text-primary-foreground hover:bg-primary/80",
-  );
+  expect(html).toContain('data-variant="primary"');
 });
 
 test("renders bordered page navigation and the Heyo credit", () => {
@@ -773,7 +601,6 @@ test("scopes sidebar navigation to the active documentation group", () => {
   ];
   const html = renderToStaticMarkup(
     createElement(DocsApp, {
-      theme: grainTheme,
       config: heyoDocs({
         groups: [
           {
@@ -797,7 +624,7 @@ test("scopes sidebar navigation to the active documentation group", () => {
   expect(html).not.toContain("Authentication");
 });
 
-test("shows the active section in the Grain sidebar header", () => {
+test("shows the active section in the Heyo sidebar header", () => {
   const groupedPages: DocsPage[] = [
     {
       ...pages[0]!,
@@ -814,7 +641,6 @@ test("shows the active section in the Grain sidebar header", () => {
   ];
   const html = renderToStaticMarkup(
     createElement(DocsApp, {
-      theme: grainTheme,
       config: heyoDocs({
         groups: [
           {
@@ -836,7 +662,7 @@ test("shows the active section in the Grain sidebar header", () => {
   );
 });
 
-test("renders group, section, and page breadcrumbs in the Grain header", () => {
+test("renders group, section, and page breadcrumbs in the Heyo header", () => {
   const groupedPages: DocsPage[] = [
     {
       ...pages[0]!,
@@ -853,7 +679,6 @@ test("renders group, section, and page breadcrumbs in the Grain header", () => {
   ];
   const html = renderToStaticMarkup(
     createElement(DocsApp, {
-      theme: grainTheme,
       config: heyoDocs({
         groups: [
           {
@@ -876,7 +701,7 @@ test("renders group, section, and page breadcrumbs in the Grain header", () => {
   expect(breadcrumb).toContain("Product guides");
   expect(breadcrumb).toContain("Get started");
   expect(breadcrumb).toContain("Install the SDK");
-  expect(breadcrumb).toContain('data-slot="breadcrumb-separator"');
+  expect(breadcrumb).toContain('aria-current="page"');
   expect(breadcrumb).toContain('href="/guides/intro"');
 });
 
@@ -914,7 +739,6 @@ test("uses changelog group metadata and renders tags below their dates", () => {
   };
   const html = renderToStaticMarkup(
     createElement(DocsApp, {
-      theme: grainTheme,
       config: heyoDocs({
         groups: [
           {
@@ -935,10 +759,7 @@ test("uses changelog group metadata and renders tags below their dates", () => {
   );
 
   expect(html).toContain('aria-label="Changelog entries"');
-  expect(html).toContain("[&amp;&gt;[data-slot=scroll-area-scrollbar]]:hidden");
-  expect(html).toContain(
-    '<span class="min-w-0 flex-1 truncate">Release notes</span>',
-  );
+  expect(html).toContain('aria-label="Documentation groups"');
   expect(html).toContain("March 2026");
   expect(html).toContain("Release notes");
   expect(html).toContain("Everything new in one place.");
@@ -964,7 +785,6 @@ test("uses a helpful default description for changelog groups", () => {
   };
   const html = renderToStaticMarkup(
     createElement(DocsApp, {
-      theme: grainTheme,
       config: heyoDocs({
         groups: [
           {
@@ -1031,7 +851,6 @@ test("adds page navigation to OpenAPI endpoints and only a credit to changelogs"
 
   const openApiHtml = renderToStaticMarkup(
     createElement(DocsApp, {
-      theme: grainTheme,
       config,
       openApiDocuments,
       pages: [apiOverview, changelog],
@@ -1040,7 +859,6 @@ test("adds page navigation to OpenAPI endpoints and only a credit to changelogs"
   );
   const changelogHtml = renderToStaticMarkup(
     createElement(DocsApp, {
-      theme: grainTheme,
       config,
       openApiDocuments,
       pages: [apiOverview, changelog],
@@ -1049,7 +867,6 @@ test("adds page navigation to OpenAPI endpoints and only a credit to changelogs"
   );
   const apiOverviewHtml = renderToStaticMarkup(
     createElement(DocsApp, {
-      theme: grainTheme,
       config,
       openApiDocuments,
       pages: [apiOverview, changelog],
@@ -1142,7 +959,6 @@ test("renders an interactive OpenAPI endpoint with Bearer auth and request body"
   ];
   const html = renderToStaticMarkup(
     createElement(DocsApp, {
-      theme: grainTheme,
       config: heyoDocs({
         groups: [{ group: "API", sections: [{ schema: "./openapi.json" }] }],
       }),
@@ -1167,7 +983,7 @@ test("renders an interactive OpenAPI endpoint with Bearer auth and request body"
   expect(html).toContain("Copy for LLM");
   expect(html).toContain("base URL");
   expect(html).toContain('data-slot="properties"');
-  expect(html).toContain('<span class="min-w-0 flex-1 truncate">API</span>');
+  expect(breadcrumbMarkup(html)).toContain("API");
   expect(html).toContain('aria-current="page"');
   expect(html).toContain('data-slot="textarea"');
   expect(html).toContain("min-h-12 max-h-52");

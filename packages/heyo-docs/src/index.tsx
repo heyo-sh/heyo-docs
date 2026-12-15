@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import {
   adjacentPages,
   changelogGroupForPage,
@@ -15,6 +17,17 @@ import { IconProvider } from "./components/icons";
 import { DocsLinkProvider } from "./components/docs-link";
 import { HeaderNavigation } from "./components/header-navigation";
 import { AiChat } from "./components/ai-chat";
+import { DocumentationBreadcrumb as Breadcrumb } from "./theme/components/breadcrumb";
+import { ChangelogPage } from "./theme/components/changelog/page";
+import { DocumentationPage as DocsPage } from "./theme/components/documentation/page";
+import { DocumentationTableOfContents as TableOfContents } from "./theme/components/documentation/toc";
+import { OpenApiPage } from "./theme/components/openapi/page";
+import { HeyoLayout as Layout } from "./theme/heyo/layout";
+import { HeyoSearch, HeyoSearchTrigger } from "./theme/heyo/search";
+import { HeyoSidebar as Sidebar } from "./theme/heyo/sidebar";
+import { HeyoSidebarFooter as SidebarFooter } from "./theme/heyo/sidebar-footer";
+import { HeyoNavigationTabs as Tabs } from "./theme/heyo/tabs";
+import { HeyoTopNavigation as TopNavigation } from "./theme/heyo/top-navigation";
 import { DocumentationScrollReset } from "./theme/components/documentation/scroll-reset";
 import type { BreadcrumbProps, DocsAppProps, NavigationGroup } from "./types";
 
@@ -82,8 +95,6 @@ export function DocsApp({
   currentOpenApiEndpoint,
   link,
   mdxComponents,
-  theme,
-  themeComponents,
   openApiDocuments,
   openApiEndpoints,
   openApiRequestUrl,
@@ -99,8 +110,6 @@ export function DocsApp({
           isDark={isDark}
           onThemeToggle={onThemeToggle}
           mdxComponents={mdxComponents}
-          theme={theme}
-          themeComponents={themeComponents}
           openApiDocuments={openApiDocuments}
           openApiEndpoints={openApiEndpoints}
           openApiRequestUrl={openApiRequestUrl}
@@ -118,14 +127,13 @@ function DocsAppContent({
   onThemeToggle,
   currentOpenApiEndpoint,
   mdxComponents,
-  theme,
-  themeComponents,
   openApiDocuments,
   openApiEndpoints,
   openApiRequestUrl,
   pages,
   pathname,
 }: DocsAppProps) {
+  const [searchOpen, setSearchOpen] = useState(false);
   const pageActions = config.ai
     ? {
         copyForLLM: config.ai.copyForLLM === "enabled",
@@ -171,58 +179,26 @@ function DocsAppContent({
   const pageNavigation = activePath
     ? adjacentPages(activeNavigation, activePath)
     : {};
-  const components = {
-    ...theme.components,
-    ...themeComponents,
-  };
-  const {
-    Layout,
-    TopNavigation,
-    Breadcrumb,
-    Sidebar,
-    DocsPage,
-    ChangelogPage,
-    OpenApiPage,
-    TableOfContents,
-    Tabs,
-    Search,
-    SidebarFooter,
-  } = components;
-  const search = Search ? (
-    <Search
-      pages={[
-        ...model.pages,
-        ...model.endpoints.map((endpoint) => ({
-          slug: endpoint.slug,
-          title: endpoint.title,
-          description:
-            endpoint.description ??
-            `${endpoint.method.toUpperCase()} ${endpoint.path}`,
-          searchContent: [
-            endpoint.method,
-            endpoint.path,
-            endpoint.operationId,
-            ...endpoint.tags,
-            ...endpoint.parameters.map((parameter) => parameter.name),
-          ]
-            .filter(Boolean)
-            .join(" "),
-        })),
-      ]}
-    />
-  ) : undefined;
-  const navigationType = changelogGroup
-    ? "changelog"
-    : endpoint
-      ? "openapi"
-      : "documentation";
-  const tabs = Tabs ? (
-    <Tabs
-      currentPath={currentPath}
-      navigation={model.navigation}
-      navigationType={navigationType}
-    />
-  ) : undefined;
+  const searchPages = [
+    ...model.pages,
+    ...model.endpoints.map((endpoint) => ({
+      slug: endpoint.slug,
+      title: endpoint.title,
+      description:
+        endpoint.description ??
+        `${endpoint.method.toUpperCase()} ${endpoint.path}`,
+      searchContent: [
+        endpoint.method,
+        endpoint.path,
+        endpoint.operationId,
+        ...endpoint.tags,
+        ...endpoint.parameters.map((parameter) => parameter.name),
+      ]
+        .filter(Boolean)
+        .join(" "),
+    })),
+  ];
+  const tabs = <Tabs currentPath={currentPath} navigation={model.navigation} />;
   const breadcrumbItems = changelogGroup
     ? [{ label: changelogGroup.group }]
     : breadcrumbItemsForPath(
@@ -230,7 +206,7 @@ function DocsAppContent({
         currentPath,
         endpoint?.title ?? page?.title,
       );
-  const breadcrumb = Breadcrumb ? (
+  const breadcrumb = (
     <Breadcrumb
       items={breadcrumbItems}
       label={
@@ -242,26 +218,18 @@ function DocsAppContent({
               "Documentation")
       }
     />
-  ) : undefined;
-  const sidebar = Sidebar ? (
+  );
+  const sidebar = (
     <Sidebar
       currentPath={currentPath}
-      footer={
-        SidebarFooter ? (
-          <SidebarFooter
-            footer={config.footer}
-            isDark={isDark}
-            onThemeToggle={onThemeToggle}
-          />
-        ) : undefined
-      }
+      footer={<SidebarFooter footer={config.footer} />}
       changelogUpdates={changelogGroup ? page?.changelogUpdates : undefined}
       navigation={activeNavigation}
-      search={search}
+      search={<HeyoSearchTrigger onClick={() => setSearchOpen(true)} />}
       tabs={tabs}
     />
-  ) : undefined;
-  const topNavigation = TopNavigation ? (
+  );
+  const topNavigation = (
     <TopNavigation
       branding={config.branding}
       breadcrumb={breadcrumb}
@@ -269,10 +237,8 @@ function DocsAppContent({
       mobileNavigation={sidebar}
       navigation={<HeaderNavigation items={config.navigation ?? []} />}
       onThemeToggle={onThemeToggle}
-      search={search}
-      tabs={tabs}
     />
-  ) : undefined;
+  );
   return (
     <>
       <Layout
@@ -310,15 +276,16 @@ function DocsAppContent({
             next={pageNavigation.next}
             page={page!}
             previous={pageNavigation.previous}
-            tableOfContents={
-              TableOfContents ? (
-                <TableOfContents items={page!.tableOfContents} />
-              ) : undefined
-            }
+            tableOfContents={<TableOfContents items={page!.tableOfContents} />}
           />
         )}
       </Layout>
-      {chat ? <AiChat chatConfig={chat} theme={config.theme} /> : null}
+      <HeyoSearch
+        pages={searchPages}
+        open={searchOpen}
+        onOpenChange={setSearchOpen}
+      />
+      {chat ? <AiChat chatConfig={chat} /> : null}
     </>
   );
 }

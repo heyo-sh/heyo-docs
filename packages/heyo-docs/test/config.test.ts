@@ -19,7 +19,6 @@ describe("configuration", () => {
     expect(heyoDocs({ content: "./docs" })).toEqual({
       title: "Heyo Documentation",
       description: "Clear, focused documentation for your project.",
-      theme: "grain",
       colors: {},
       navigation: [],
       groups: [],
@@ -284,9 +283,9 @@ describe("configuration", () => {
     expect(chat?.placeholder).toBe("Ask Acme Docs");
   });
 
-  test("accepts only the built-in theme", () => {
+  test("rejects the removed theme option, even for HEYO", () => {
     expect(() => validateConfig({ theme: {} } as never)).toThrow();
-    expect(() => validateConfig({ theme: "custom" } as never)).toThrow();
+    expect(() => validateConfig({ theme: "heyo" } as never)).toThrow();
   });
 
   test("normalises group sections without changing configured order", () => {

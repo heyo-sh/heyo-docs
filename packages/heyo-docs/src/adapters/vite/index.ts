@@ -148,10 +148,7 @@ export function heyoDocs(options: HeyoDocsViteOptions): HeyoDocsVitePlugin {
     mkdirSync(dirname(themeStylesheetPath), { recursive: true });
     writeFileSync(
       themeStylesheetPath,
-      themeStylesheet(
-        options.config.theme,
-        themeSourceDirectories(root, contentDirectory),
-      ),
+      themeStylesheet(themeSourceDirectories(root, contentDirectory)),
     );
   };
 

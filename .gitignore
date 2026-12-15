@@ -3,10 +3,8 @@ dist/
 build/
 coverage/
 .astro/
-.next/
 .react-router/
 .wrangler/
-.vercel/
 *.tsbuildinfo
 *.tgz
 .env

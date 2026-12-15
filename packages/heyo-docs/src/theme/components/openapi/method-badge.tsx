@@ -1,4 +1,4 @@
-import { Badge } from "../../../components/ui/badge";
+import { Badge } from "@heyo-sh/heyo-ui/components/badge";
 import { cn } from "../../../lib/utils";
 import type { OpenApiHttpMethod } from "../../../types";
 

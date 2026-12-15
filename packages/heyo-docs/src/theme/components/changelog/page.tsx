@@ -10,7 +10,7 @@ import {
   type ReactNode,
 } from "react";
 
-import { Badge } from "../../../components/ui/badge";
+import { Badge } from "@heyo-sh/heyo-ui/components/badge";
 import type { ChangelogPageProps } from "../../../types";
 import { PageActions } from "../actions/page-actions";
 import { PoweredByHeyo } from "../actions/navigation";
@@ -94,7 +94,7 @@ export function Update({
               <Badge
                 className="max-w-full truncate"
                 key={tag}
-                variant="secondary"
+                variant="neutral"
               >
                 {tag}
               </Badge>
@@ -111,7 +111,7 @@ function DocumentTitle() {
   return null;
 }
 
-/** A Mintlify-style changelog page that preserves the Grain documentation shell. */
+/** A Mintlify-style changelog page that preserves the HEYO documentation shell. */
 export function ChangelogPage({
   actions,
   group,

@@ -939,7 +939,6 @@ test("emits each provider's isolated browser integration", () => {
 
 test("wires each browser integration into every framework template", async () => {
   const templates = [
-    Bun.file(new URL("../../../examples/next/app/layout.tsx", import.meta.url)),
     Bun.file(
       new URL("../../../examples/react-router/app/root.tsx", import.meta.url),
     ),

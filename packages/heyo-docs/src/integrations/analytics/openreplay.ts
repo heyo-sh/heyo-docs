@@ -14,7 +14,7 @@ const openReplayIngestPointSchema = z
  *
  * OpenReplay supports its project-specific browser snippet directly in the
  * document head. It starts one tracker after loading; it does not require a
- * callback for each Next.js or React Router route transition.
+ * callback for each React Router route transition.
  */
 export const openReplayAnalyticsSchema = z
   .object({

@@ -125,12 +125,12 @@ test("exposes an AI configuration to the browser without authentication", async 
   }
 });
 
-test("selects the stylesheet from the configured theme and host sources", async () => {
+test("loads the HEYO stylesheet and includes host sources", async () => {
   const root = await createFixture();
   await Promise.all([mkdir(join(root, "app")), mkdir(join(root, "src"))]);
   try {
     const plugin = heyoDocs({
-      config: defineHeyoDocs({ content: "content", theme: "moss" }),
+      config: defineHeyoDocs({ content: "content" }),
     });
     plugin.configResolved({ command: "build", root });
     const stylesheetPath = plugin.resolveId("virtual:heyo-docs-theme.css");
@@ -140,7 +140,7 @@ test("selects the stylesheet from the configured theme and host sources", async 
     );
     await expect(readFile(stylesheetPath!, "utf8")).resolves.toBe(
       [
-        '@import "@heyo-sh/heyo-docs/theme/moss.css";',
+        '@import "@heyo-sh/heyo-docs/theme/heyo.css";',
         `@source ${JSON.stringify(join(root, "app"))};`,
         `@source ${JSON.stringify(join(root, "src"))};`,
         `@source ${JSON.stringify(join(root, "content"))};`,

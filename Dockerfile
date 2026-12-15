@@ -9,7 +9,6 @@ ARG SITE_URL=http://localhost:3000
 RUN bun create @heyo-sh/heyo-docs docs \
   --template react-router \
   --deployment later \
-  --theme shade \
   --package-manager bun
 
 WORKDIR /app/docs

@@ -1,10 +1,6 @@
 import type { ReactNode } from "react";
 
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "../../../components/ui/popover";
+import { Popover } from "@heyo-sh/heyo-ui/components/popover";
 import { cn } from "../../../lib/utils";
 import { resolveOpenApiRef } from "../../../openapi";
 import type { OpenApiDocument, OpenApiSchema } from "../../../types";
@@ -191,10 +187,10 @@ export function OpenApiSchemaPopover({
 
   return (
     <Popover>
-      <PopoverTrigger className="cursor-pointer font-medium text-foreground underline decoration-foreground/30 underline-offset-2 transition-colors hover:decoration-foreground">
+      <Popover.Trigger className="cursor-pointer font-medium text-foreground underline decoration-foreground/30 underline-offset-2 transition-colors hover:decoration-foreground">
         {children}
-      </PopoverTrigger>
-      <PopoverContent
+      </Popover.Trigger>
+      <Popover.Content
         align="start"
         className="max-h-[min(36rem,calc(100vh-2rem))] w-[min(28rem,calc(100vw-2rem))] overflow-y-auto p-4"
         side="right"
@@ -230,7 +226,7 @@ export function OpenApiSchemaPopover({
             No properties are documented for this object.
           </p>
         )}
-      </PopoverContent>
+      </Popover.Content>
     </Popover>
   );
 }
