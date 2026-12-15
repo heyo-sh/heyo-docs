@@ -1,5 +1,11 @@
 # @heyo-sh/heyo-docs
 
+## 5.0.2
+
+### Patch Changes
+
+- 9389390: Require Shiki 4.6.0 or newer within the 4.x series for syntax highlighting.
+
 ## 5.0.1
 
 ### Patch Changes
