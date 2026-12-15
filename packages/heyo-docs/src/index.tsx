@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import {
   adjacentPages,
   changelogGroupForPage,
@@ -21,7 +23,7 @@ import { DocumentationPage as DocsPage } from "./theme/components/documentation/
 import { DocumentationTableOfContents as TableOfContents } from "./theme/components/documentation/toc";
 import { OpenApiPage } from "./theme/components/openapi/page";
 import { HeyoLayout as Layout } from "./theme/heyo/layout";
-import { HeyoSearch as Search } from "./theme/heyo/search";
+import { HeyoSearch, HeyoSearchTrigger } from "./theme/heyo/search";
 import { HeyoSidebar as Sidebar } from "./theme/heyo/sidebar";
 import { HeyoSidebarFooter as SidebarFooter } from "./theme/heyo/sidebar-footer";
 import { HeyoNavigationTabs as Tabs } from "./theme/heyo/tabs";
@@ -131,6 +133,7 @@ function DocsAppContent({
   pages,
   pathname,
 }: DocsAppProps) {
+  const [searchOpen, setSearchOpen] = useState(false);
   const pageActions = config.ai
     ? {
         copyForLLM: config.ai.copyForLLM === "enabled",
@@ -176,29 +179,25 @@ function DocsAppContent({
   const pageNavigation = activePath
     ? adjacentPages(activeNavigation, activePath)
     : {};
-  const search = (
-    <Search
-      pages={[
-        ...model.pages,
-        ...model.endpoints.map((endpoint) => ({
-          slug: endpoint.slug,
-          title: endpoint.title,
-          description:
-            endpoint.description ??
-            `${endpoint.method.toUpperCase()} ${endpoint.path}`,
-          searchContent: [
-            endpoint.method,
-            endpoint.path,
-            endpoint.operationId,
-            ...endpoint.tags,
-            ...endpoint.parameters.map((parameter) => parameter.name),
-          ]
-            .filter(Boolean)
-            .join(" "),
-        })),
-      ]}
-    />
-  );
+  const searchPages = [
+    ...model.pages,
+    ...model.endpoints.map((endpoint) => ({
+      slug: endpoint.slug,
+      title: endpoint.title,
+      description:
+        endpoint.description ??
+        `${endpoint.method.toUpperCase()} ${endpoint.path}`,
+      searchContent: [
+        endpoint.method,
+        endpoint.path,
+        endpoint.operationId,
+        ...endpoint.tags,
+        ...endpoint.parameters.map((parameter) => parameter.name),
+      ]
+        .filter(Boolean)
+        .join(" "),
+    })),
+  ];
   const tabs = <Tabs currentPath={currentPath} navigation={model.navigation} />;
   const breadcrumbItems = changelogGroup
     ? [{ label: changelogGroup.group }]
@@ -226,7 +225,7 @@ function DocsAppContent({
       footer={<SidebarFooter footer={config.footer} />}
       changelogUpdates={changelogGroup ? page?.changelogUpdates : undefined}
       navigation={activeNavigation}
-      search={search}
+      search={<HeyoSearchTrigger onClick={() => setSearchOpen(true)} />}
       tabs={tabs}
     />
   );
@@ -281,6 +280,11 @@ function DocsAppContent({
           />
         )}
       </Layout>
+      <HeyoSearch
+        pages={searchPages}
+        open={searchOpen}
+        onOpenChange={setSearchOpen}
+      />
       {chat ? <AiChat chatConfig={chat} /> : null}
     </>
   );

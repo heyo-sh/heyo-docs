@@ -10,8 +10,7 @@ const iconButtonClassName =
 /**
  * A 48px bar. The brand sits in the column the sidebar occupies below it, so
  * the hairline under the mark runs straight into the sidebar's own edge; the
- * breadcrumb takes the rest. Search lives in the sidebar, not here — one
- * ⌘K owner per page.
+ * breadcrumb takes the rest. The search trigger lives in the sidebar.
  */
 export function HeyoTopNavigation({
   branding,
