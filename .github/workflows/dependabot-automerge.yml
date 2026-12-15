@@ -1,0 +1,38 @@
+name: Dependabot auto-merge
+
+# Patch and minor updates merge themselves once the required checks pass;
+# majors wait for a person. Auto-merge is enabled with the heyo-release app's
+# token (Dependabot secrets HEYO_RELEASE_CLIENT_ID and HEYO_RELEASE_PRIVATE_KEY)
+# instead of GITHUB_TOKEN: a merge made with GITHUB_TOKEN would not start the
+# workflows on main.
+
+on: pull_request
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  auto-merge:
+    name: Enable auto-merge
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read the update metadata
+        id: metadata
+        uses: dependabot/fetch-metadata@v3
+
+      - name: Create a heyo-release token
+        id: app
+        if: steps.metadata.outputs.update-type != 'version-update:semver-major'
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ secrets.HEYO_RELEASE_CLIENT_ID }}
+          private-key: ${{ secrets.HEYO_RELEASE_PRIVATE_KEY }}
+
+      - name: Merge once the required checks pass
+        if: steps.metadata.outputs.update-type != 'version-update:semver-major'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: gh pr merge --auto --squash "$PR_URL"
