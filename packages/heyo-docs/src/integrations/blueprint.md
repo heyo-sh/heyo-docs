@@ -77,13 +77,13 @@ script, script order, or SPA lifecycle behaviour.
    matching strict Zod object. The normalized config must always contain the
    `analytics`, `support`, and `consent` objects, even when they are empty.
 4. Wire the provider into the location required by its official snippet in all
-   three application shells: Next.js, React Router, and Astro. Consent
+   two application shells: React Router and Astro. Consent
    integrations run first in the document head before analytics and support;
    Front, Chatwoot, Intercom, and Zammad are emitted immediately before
    `</body>` because their official browser snippets require or recommend that
    placement. Preserve each provider's script order and loading behaviour.
 5. Add tests for config defaults and validation, the provider's emitted script,
-   and the three generated templates. Run the complete project checks.
+   and both generated templates. Run the complete project checks.
 
 Do not add a provider registry, generic script factory, or a shared integration
 component. Provider snippets, ordering constraints, consent requirements,
@@ -104,7 +104,7 @@ projects should copy the small provider-specific imports and head markup from
 the corresponding current template when adopting a newly released integration.
 
 Heyo Docs does not currently support integrations that require an explicit
-client-side callback after every route transition in Next.js or React Router,
+client-side callback after every route transition in React Router,
 such as Hightouch page tracking (`htevents.page()`), Segment page tracking
 (`analytics.page()`), or Formbricks website/app surveys
 (`formbricks.registerRouteChange()`). Matomo, GoatCounter, Ackee, Shynet, and

@@ -7,9 +7,7 @@ const keyClassName =
 
 /**
  * One 32px control at the top of the sidebar, with the shortcut spelled out on
- * the right. It is the same dialog every theme uses — only the affordance is
- * heyo's: a card-coloured field on the canvas, a single hairline ring, and
- * keycaps rather than a hint in prose.
+ * the right, styled as a field with a hairline ring.
  *
  * It is a button rather than a read-only input. A text field is always treated
  * as keyboard-focused, so returning focus to one after the dialog closes leaves
@@ -19,7 +17,6 @@ export function HeyoSearch(props: SearchProps) {
   return (
     <DocumentationSearch
       {...props}
-      trigger="button"
       triggerClassName="h-8 cursor-pointer gap-2 rounded-lg bg-card px-2.5 text-sm text-muted-foreground shadow-xs ring-1 ring-border transition-colors duration-100 hover:bg-muted hover:text-foreground focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ring"
       triggerContent={
         <>

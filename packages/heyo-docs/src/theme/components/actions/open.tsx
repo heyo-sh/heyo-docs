@@ -1,13 +1,7 @@
 import type { ReactNode } from "react";
 
 import { Button } from "../../../components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "../../../components/ui/dropdown-menu";
+import { Dropdown } from "@heyo-sh/heyo-ui/components/dropdown";
 import { Icon } from "../../../components/icons";
 
 interface OpenProps {
@@ -62,34 +56,31 @@ export function Open({ children, markdownUrl }: OpenProps) {
   ];
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger render={<Button size="sm" variant="outline" />}>
+    <Dropdown>
+      <Dropdown.Trigger render={<Button size="sm" variant="outline" />}>
         Open
         <Icon data-icon="inline-end" name="chevronDown" />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent
-        align="end"
-        className="w-[10.35rem] whitespace-nowrap"
-      >
-        <DropdownMenuItem
+      </Dropdown.Trigger>
+      <Dropdown.Content align="end" className="w-[10.35rem] whitespace-nowrap">
+        <Dropdown.Item
           render={<a href={markdownUrl} rel="noreferrer" target="_blank" />}
         >
           <Icon name="file" />
           View as Markdown
-        </DropdownMenuItem>
-        <DropdownMenuSeparator />
+        </Dropdown.Item>
+        <Dropdown.Separator />
         {providerLinks.map(({ href, provider, title }) => (
-          <DropdownMenuItem
+          <Dropdown.Item
             key={provider}
             render={<a href={href} rel="noreferrer noopener" target="_blank" />}
           >
             <AiProviderIcon provider={provider} />
             {title}
-          </DropdownMenuItem>
+          </Dropdown.Item>
         ))}
         {children}
-      </DropdownMenuContent>
-    </DropdownMenu>
+      </Dropdown.Content>
+    </Dropdown>
   );
 }
 

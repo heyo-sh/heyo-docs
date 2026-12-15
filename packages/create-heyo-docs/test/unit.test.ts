@@ -55,12 +55,11 @@ describe("creator utilities", () => {
   test("scaffolds every template with the latest published runtime by default", async () => {
     const cwd = await mkdtemp(join(tmpdir(), "create-heyo-docs-"));
     try {
-      for (const template of ["react-router", "next", "astro"] as const) {
+      for (const template of ["react-router", "astro"] as const) {
         const { projectPath } = await scaffoldProject({
           projectName: `docs-${template}`,
           template,
           deployment: "later",
-          theme: "grain",
           packageManager: "bun",
           install: false,
           cwd,
@@ -72,11 +71,9 @@ describe("creator utilities", () => {
         expect(packageJson.dependencies["@heyo-sh/heyo-docs"]).toBe("latest");
 
         const layoutPath =
-          template === "next"
-            ? join(projectPath, "app/layout.tsx")
-            : template === "react-router"
-              ? join(projectPath, "app/root.tsx")
-              : join(projectPath, "src/layouts/docs-layout.astro");
+          template === "react-router"
+            ? join(projectPath, "app/root.tsx")
+            : join(projectPath, "src/layouts/docs-layout.astro");
         const layout = await readFile(layoutPath, "utf8");
         expect(layout).toContain("@heyo-sh/heyo-docs/integrations");
         expect(layout).toContain("IntegrationScripts");
@@ -91,15 +88,7 @@ describe("creator utilities", () => {
         expect(config).not.toContain("content:");
         expect(config).toContain("integrations:");
 
-        const docsAppPath =
-          template === "next"
-            ? join(projectPath, "app/components/docs-app.tsx")
-            : template === "react-router"
-              ? join(projectPath, "app/routes/docs.tsx")
-              : join(projectPath, "src/components/docs-app.tsx");
-        expect(await readFile(docsAppPath, "utf8")).toContain(
-          "@heyo-sh/heyo-docs/theme/grain",
-        );
+        expect(config).not.toContain("theme:");
         expect(
           await Bun.file(join(projectPath, "content/index.mdx")).exists(),
         ).toBe(true);
@@ -129,10 +118,9 @@ describe("creator utilities", () => {
     const cwd = await mkdtemp(join(tmpdir(), "create-heyo-docs-"));
     try {
       const { projectPath } = await scaffoldProject({
-        projectName: "docs-next",
-        template: "next",
+        projectName: "docs-astro",
+        template: "astro",
         deployment: "later",
-        theme: "grain",
         packageManager: "yarn",
         install: false,
         cwd,
@@ -153,13 +141,12 @@ describe("creator utilities", () => {
         scaffoldProject({
           projectName: "docs-react-router",
           template: "react-router",
-          deployment: "vercel",
-          theme: "grain",
+          deployment: "vercel" as never,
           packageManager: "bun",
           install: false,
           cwd,
         }),
-      ).rejects.toThrow("Vercel does not support React Router 8 yet.");
+      ).rejects.toThrow("Unsupported deployment: vercel");
     } finally {
       await rm(cwd, { recursive: true, force: true });
     }
@@ -172,9 +159,7 @@ describe("creator utilities", () => {
         "--template",
         "react-router",
         "--deployment",
-        "vercel",
-        "--theme",
-        "grain",
+        "cloudflare",
         "--package-manager",
         "bun",
         "--no-install",
@@ -185,8 +170,7 @@ describe("creator utilities", () => {
       options: {
         projectName: "my-docs",
         template: "react-router",
-        deployment: "vercel",
-        theme: "grain",
+        deployment: "cloudflare",
         packageManager: "bun",
         install: false,
       },
@@ -209,71 +193,16 @@ describe("creator utilities", () => {
     });
   });
 
-  test("accepts Shade as an available theme", () => {
-    expect(
-      parseArguments([
-        "my-docs",
-        "--theme",
-        "shade",
-        "--package-manager",
-        "bun",
-        "--no-install",
-      ]),
-    ).toMatchObject({
-      interactive: false,
-      showHelp: false,
-      options: { theme: "shade" },
-    });
-  });
-
-  test("accepts Moss as an available theme", () => {
-    expect(
-      parseArguments([
-        "my-docs",
-        "--theme",
-        "moss",
-        "--package-manager",
-        "bun",
-        "--no-install",
-      ]),
-    ).toMatchObject({
-      interactive: false,
-      showHelp: false,
-      options: { theme: "moss" },
-    });
-  });
-
-  test("accepts Heyo as an available theme", () => {
-    expect(
-      parseArguments([
-        "my-docs",
-        "--theme",
-        "heyo",
-        "--package-manager",
-        "bun",
-        "--no-install",
-      ]),
-    ).toMatchObject({
-      interactive: false,
-      showHelp: false,
-      options: { theme: "heyo" },
-    });
-  });
-
-  test("accepts Next.js as an available template", () => {
-    expect(
-      parseArguments([
-        "my-docs",
-        "--template",
-        "next",
-        "--package-manager",
-        "bun",
-        "--no-install",
-      ]),
-    ).toMatchObject({
-      interactive: false,
-      options: { template: "next" },
-    });
+  test("rejects removed options", () => {
+    expect(() => parseArguments(["docs", "--theme", "heyo"])).toThrow(
+      "Unknown option: --theme",
+    );
+    expect(() => parseArguments(["docs", "--template", "next"])).toThrow(
+      "react-router, astro",
+    );
+    expect(() => parseArguments(["docs", "--deployment", "vercel"])).toThrow(
+      "cloudflare, later",
+    );
   });
 
   test("validates the project directory name consistently", () => {

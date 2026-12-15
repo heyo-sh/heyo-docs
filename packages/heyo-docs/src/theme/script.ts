@@ -23,6 +23,7 @@ export function themeBootstrapScript(
   const root = document.documentElement;
   root.classList.remove("light", "dark");
   root.classList.add(resolvedTheme);
+  root.dataset.mode = resolvedTheme;
   root.style.colorScheme = resolvedTheme;
 })();`;
 }

@@ -1,8 +1,4 @@
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "../../components/ui/collapsible";
+import { Collapsible } from "@heyo-sh/heyo-ui/components/accordion";
 import { DocsLink } from "../../components/docs-link";
 import { Icon } from "../../components/icons";
 import { isNavigationSection, navigationPages } from "../../navigation";
@@ -90,7 +86,7 @@ function SectionTree({
       className="group/section min-w-0"
       defaultOpen={section.expanded}
     >
-      <CollapsibleTrigger
+      <Collapsible.Trigger
         className={`${rowClassName} font-medium text-foreground/90 hover:bg-foreground/[0.055] hover:text-foreground`}
       >
         <Icon
@@ -104,10 +100,10 @@ function SectionTree({
           </span>
         ) : null}
         <ChevronRightGlyph className="size-3.5 shrink-0 text-muted-foreground opacity-60 transition-[rotate,opacity] duration-200 ease-heyo group-hover/section:opacity-100 group-data-[panel-open]/section:rotate-90 motion-reduce:transition-none" />
-      </CollapsibleTrigger>
-      <CollapsibleContent className={panelClassName}>
+      </Collapsible.Trigger>
+      <Collapsible.Content className={panelClassName}>
         <div className={`${railClassName} mt-px`}>{items}</div>
-      </CollapsibleContent>
+      </Collapsible.Content>
     </Collapsible>
   );
 }

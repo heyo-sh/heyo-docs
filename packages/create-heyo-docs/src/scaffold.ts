@@ -8,27 +8,20 @@ import {
   packageManagerInstallCommand,
 } from "./package-manager";
 import { assertProjectName } from "./project-name";
-import type { CreateOptions } from "./types";
+import { deployments, templates, type CreateOptions } from "./types";
 import { copyTemplate, mergePackageJson, readJson, writeJson } from "./utils";
 
 const packageRoot = resolve(import.meta.dirname, "..");
-
-export const REACT_ROUTER_VERCEL_UNSUPPORTED_MESSAGE =
-  "Vercel does not support React Router 8 yet. Choose Cloudflare or configure deployment later. https://github.com/vercel/vercel/issues/16730";
-
-export function assertSupportedProjectOptions(
-  options: Pick<CreateOptions, "template" | "deployment">,
-): void {
-  if (options.template === "react-router" && options.deployment === "vercel")
-    throw new Error(REACT_ROUTER_VERCEL_UNSUPPORTED_MESSAGE);
-}
 
 export async function scaffoldProject(
   options: CreateOptions,
 ): Promise<{ projectPath: string }> {
   const cwd = options.cwd ?? process.cwd();
   const projectName = assertProjectName(options.projectName);
-  assertSupportedProjectOptions(options);
+  if (!templates.includes(options.template))
+    throw new Error(`Unsupported template: ${options.template}`);
+  if (!deployments.includes(options.deployment))
+    throw new Error(`Unsupported deployment: ${options.deployment}`);
   const projectPath = resolve(cwd, projectName);
   if (existsSync(projectPath))
     throw new Error(`Directory already exists: ${projectPath}`);
@@ -37,9 +30,6 @@ export async function scaffoldProject(
     PROJECT_NAME: projectName,
     HEYO_DOCS_VERSION: options.heyoDocsVersion ?? "latest",
     PACKAGE_MANAGER: packageManagerField(options.packageManager),
-    THEME: options.theme,
-    HEYO_THEME: options.theme,
-    HEYO_THEME_IDENTIFIER: `${options.theme}Theme`,
   };
   const templatePath = join(packageRoot, "templates", options.template);
   const deploymentPath = join(

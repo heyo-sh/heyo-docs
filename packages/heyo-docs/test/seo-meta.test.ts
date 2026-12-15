@@ -1,6 +1,5 @@
 import { expect, test } from "bun:test";
 
-import { nextDocsSeo, nextSiteSeo } from "../src/seo/next";
 import { docsSeoMeta, siteSeoMeta } from "../src/seo/react-router";
 import { serializeJsonLd, sitemapPaths } from "../src/seo";
 import type {
@@ -14,7 +13,6 @@ import type {
 const config: HeyoDocsConfig = {
   title: "Acme Docs",
   description: "Documentation for Acme.",
-  theme: "grain",
   colors: {},
   groups: [],
   footer: {},
@@ -315,65 +313,13 @@ test("includes generated OpenAPI routes in the sitemap", () => {
 
 test("creates site-wide metadata and WebSite JSON-LD from the SEO entrypoint", () => {
   const reactRouterMeta = siteSeoMeta(config);
-  const nextSeo = nextSiteSeo(config);
 
   expect(jsonLd(reactRouterMeta)).toEqual([
     expect.objectContaining({ "@type": "WebSite", name: "Acme Docs" }),
   ]);
-  expect(nextSeo.metadata).toMatchObject({
-    metadataBase: new URL("https://docs.example.com"),
-    openGraph: { type: "website" },
-  });
-  expect(nextSeo.structuredData).toEqual(
-    expect.arrayContaining([expect.objectContaining({ "@type": "WebSite" })]),
-  );
 });
 
-test("preserves a siteUrl path prefix in Next root alternate URLs", () => {
-  const seo = nextSiteSeo({
-    ...config,
-    siteUrl: "https://docs.example.com/heyo-docs",
-    groups: [
-      {
-        type: "changelog",
-        group: "Changelog",
-        public: true,
-        updates: ["changelog.mdx"],
-      },
-    ],
-  });
-
-  expect(seo.metadata.alternates).toEqual({
-    canonical: "https://docs.example.com/heyo-docs/",
-    types: {
-      "application/rss+xml": "https://docs.example.com/heyo-docs/rss.xml",
-    },
-  });
-});
-
-test("adapts automatic metadata for Next without importing its build adapter", () => {
-  const seo = nextDocsSeo({
-    config,
-    pathname: "/guide",
-    page: {
-      slug: "/guide",
-      title: "Guide",
-      description: "A guide.",
-      content: () => null,
-      tableOfContents: [],
-      seo: {
-        title: "Guide | Acme Docs",
-        description: "A guide.",
-        canonical: "https://docs.example.com/guide",
-      },
-    },
-  });
-
-  expect(seo.metadata).toMatchObject({
-    title: "Guide | Acme Docs",
-    alternates: { canonical: "https://docs.example.com/guide" },
-    openGraph: { type: "article" },
-  });
+test("escapes script tags in serialized JSON-LD", () => {
   expect(serializeJsonLd([{ value: "</script>" }])).toContain(
     "\\u003c/script>",
   );

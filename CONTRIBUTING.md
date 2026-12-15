@@ -1,7 +1,7 @@
 # Contributing to Heyo Docs
 
 Thanks for helping improve Heyo Docs. Contributions can cover the runtime,
-framework adapters, starter templates, themes, docs, tests, or examples.
+framework adapters, starter templates, the HEYO shell, docs, tests, or examples.
 
 ## Before opening an issue
 
@@ -25,7 +25,7 @@ bun run build
 
 The workspace contains:
 
-- `packages/heyo-docs` — public runtime, Vite/Next/Astro adapters, themes and tests.
+- `packages/heyo-docs` — public runtime, Vite/Astro adapters, heyo-ui components and tests.
 - `packages/create-heyo-docs` — project generator, templates and deployment overlays.
 - `examples/*` — runnable integration examples for supported frameworks.
 
@@ -62,10 +62,9 @@ it and license your contribution under this repository's
 `heyo-docs` is a library. Treat exports, configuration, generated project
 behaviour, and documented CSS entry points as public contracts. Clearly identify
 breaking changes in the issue and pull request. Do not silently change default
-visual behaviour across themes.
+visual behaviour in both light and dark modes.
 
 Read the focused guides before changing an extension point:
 
-- [Adding a built-in theme](docs/contributing/add-a-theme.md)
 - [Adding a reusable component](docs/contributing/add-a-component.md)
 - [Adding a configuration option](docs/contributing/add-a-config-option.md)

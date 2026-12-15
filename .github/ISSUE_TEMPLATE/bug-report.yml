@@ -21,7 +21,6 @@ body:
       label: Framework
       options:
         - React Router
-        - Next.js
         - Astro
         - Package API only
         - Other

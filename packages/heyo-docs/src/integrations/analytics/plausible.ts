@@ -14,7 +14,7 @@ const plausibleDomainSchema = z
  * Source of truth: https://plausible.io/docs/spa-support
  *
  * Plausible's deferred tracker automatically observes History API navigation
- * for pushState-based SPA routers, including React and Next.js.
+ * for pushState-based SPA routers, including React Router.
  */
 export const plausibleAnalyticsSchema = z
   .object({ domain: plausibleDomainSchema })

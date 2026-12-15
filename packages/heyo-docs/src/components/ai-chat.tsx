@@ -15,27 +15,14 @@ import {
 import ReactMarkdown from "react-markdown";
 
 import type { PublicAiChatConfig } from "../types";
-import type { BuiltInThemeName } from "../theme/names";
 import { cn } from "../lib/utils";
 import { DocsLink } from "./docs-link";
 import { Icon } from "./icons";
 import { Button } from "./ui/button";
-import {
-  Drawer,
-  DrawerClose,
-  DrawerContent,
-  DrawerDescription,
-  DrawerHeader,
-  DrawerTitle,
-} from "./ui/drawer";
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupButton,
-  InputGroupInput,
-  InputGroupTextarea,
-} from "./ui/input-group";
-import { ScrollArea } from "./ui/scroll-area";
+import { Sheet } from "@heyo-sh/heyo-ui/components/sheet";
+import { Input } from "@heyo-sh/heyo-ui/components/input";
+import { Textarea } from "@heyo-sh/heyo-ui/components/textarea";
+import { ScrollArea } from "@heyo-sh/heyo-ui/components/scroll-area";
 
 const AI_CHAT_ENDPOINT = "/heyo-docs-internal/ai-chat";
 const PI_CHAT_HISTORY_KEY = "heyo-docs:pi-chat:messages";
@@ -213,47 +200,14 @@ function usePiChat() {
   return { error, messages, replaceMessages, sendMessage, status, stop };
 }
 
-const aiChatThemeStyles = {
-  grain: {
-    composer: "rounded-md border-foreground/5 shadow-none",
-    trigger: "rounded-none border-foreground/5 shadow-none",
-    drawer:
-      "!m-0 !h-dvh !max-h-dvh !w-[min(100%,26rem)] !rounded-none !border-y-0 !border-r-0 !border-l !border-foreground/5 !bg-background !shadow-none sm:!w-[26rem]",
-    header: "border-foreground/5 bg-background",
-    footer: "border-foreground/5 bg-background",
-  },
-  shade: {
-    composer: "rounded-md border-border shadow-lg",
-    trigger: "rounded-md shadow-lg",
-    drawer: "w-[calc(100%-1rem)] sm:w-[26rem]",
-    header: "border-border",
-    footer: "border-border",
-  },
-  moss: {
-    composer: "rounded-md border-border shadow-lg",
-    trigger: "rounded-lg shadow-md",
-    drawer: "w-[calc(100%-1rem)] border-border bg-card sm:w-[26rem]",
-    header: "border-border",
-    footer: "border-border bg-card",
-  },
-  heyo: {
-    composer: "rounded-lg border-border shadow-xs",
-    trigger: "rounded-lg shadow-sm",
-    drawer:
-      "!m-0 !h-dvh !max-h-dvh !w-[min(100%,26rem)] !rounded-none !border-y-0 !border-r-0 !border-l !border-border !bg-background !shadow-lg sm:!w-[26rem]",
-    header: "h-12 border-border bg-background px-4 py-0",
-    footer: "border-border bg-background",
-  },
-} satisfies Record<
-  BuiltInThemeName,
-  {
-    composer: string;
-    trigger: string;
-    drawer: string;
-    header: string;
-    footer: string;
-  }
->;
+const styles = {
+  composer: "rounded-lg border-border shadow-xs",
+  trigger: "rounded-lg shadow-sm",
+  drawer:
+    "!m-0 !h-dvh !max-h-dvh !w-[min(100%,26rem)] !rounded-none !border-y-0 !border-r-0 !border-l !border-border !bg-background !shadow-lg sm:!w-[26rem]",
+  header: "h-12 border-border bg-background px-4 py-0",
+  footer: "border-border bg-background",
+};
 
 function ChatComposer({
   onSend,
@@ -292,10 +246,24 @@ function ChatComposer({
     }
   }
 
+  const submit = (
+    <Button
+      aria-label="Send question"
+      disabled={!canSend}
+      onClick={send}
+      size="xs"
+      shape="square"
+      type="button"
+      variant="outline"
+    >
+      <RiSendPlane2Line />
+    </Button>
+  );
+
   if (variant === "textarea") {
     return (
-      <InputGroup>
-        <InputGroupTextarea
+      <div className="flex flex-col items-end gap-2">
+        <Textarea
           aria-label="Ask AI about the documentation"
           className="h-10 min-h-10 max-h-10"
           disabled={loading}
@@ -304,48 +272,22 @@ function ChatComposer({
           placeholder={placeholder}
           value={input}
         />
-        <InputGroupAddon align="block-end">
-          <InputGroupButton
-            aria-label="Send question"
-            className="ml-auto"
-            disabled={!canSend}
-            onClick={send}
-            size="icon-xs"
-            type="button"
-            variant="outline"
-          >
-            <RiSendPlane2Line />
-          </InputGroupButton>
-        </InputGroupAddon>
-      </InputGroup>
+        {submit}
+      </div>
     );
   }
 
   return (
-    <InputGroup className="h-10">
-      <InputGroupInput
-        aria-label="Ask AI about the documentation"
-        className="h-full px-3 text-sm md:text-sm"
-        disabled={loading}
-        onChange={handleChange}
-        onKeyDown={handleKeyDown}
-        placeholder={loading ? "Generating…" : placeholder}
-        value={input}
-      />
-      <InputGroupAddon align="inline-end">
-        <InputGroupButton
-          aria-label="Send question"
-          className="mr-1"
-          disabled={!canSend}
-          onClick={send}
-          size="icon-xs"
-          type="button"
-          variant="outline"
-        >
-          <RiSendPlane2Line />
-        </InputGroupButton>
-      </InputGroupAddon>
-    </InputGroup>
+    <Input
+      suffix={submit}
+      aria-label="Ask AI about the documentation"
+      className="h-full px-3 text-sm md:text-sm"
+      disabled={loading}
+      onChange={handleChange}
+      onKeyDown={handleKeyDown}
+      placeholder={loading ? "Generating…" : placeholder}
+      value={input}
+    />
   );
 }
 
@@ -448,16 +390,9 @@ function MessageList({
   );
 }
 
-export function AiChat({
-  chatConfig,
-  theme,
-}: {
-  chatConfig: PublicAiChatConfig;
-  theme: BuiltInThemeName;
-}) {
+export function AiChat({ chatConfig }: { chatConfig: PublicAiChatConfig }) {
   const [open, setOpen] = useState(false);
   const [historyReady, setHistoryReady] = useState(false);
-  const styles = aiChatThemeStyles[theme];
   const { error, messages, replaceMessages, sendMessage, status, stop } =
     usePiChat();
 
@@ -529,42 +464,43 @@ export function AiChat({
           {chatConfig.text}
         </Button>
       ) : null}
-      <Drawer
+      <Sheet
         disablePointerDismissal
         modal={false}
         onOpenChange={handleOpenChange}
         open={open}
-        swipeDirection="right"
       >
-        <DrawerContent className={styles.drawer}>
-          <DrawerHeader
+        <Sheet.Content backdrop={false} hideClose className={styles.drawer}>
+          <div
             className={cn(
-              "flex-row items-center justify-between border-b",
-              theme !== "heyo" && "p-4",
+              "flex items-center justify-between border-b",
               styles.header,
             )}
           >
             <div>
-              <DrawerTitle>{chatConfig.name}</DrawerTitle>
-              <DrawerDescription className="sr-only">
+              <Sheet.Title>{chatConfig.name}</Sheet.Title>
+              <Sheet.Description className="sr-only">
                 Ask questions about the documentation.
-              </DrawerDescription>
+              </Sheet.Description>
             </div>
             <div className="flex items-center gap-1">
               <Button
                 aria-label="Clear AI chat"
                 onClick={clearHistory}
-                size="icon-sm"
+                size="sm"
+                shape="square"
                 variant="ghost"
               >
                 <RiDeleteBinLine />
               </Button>
-              <DrawerClose render={<Button size="icon-sm" variant="ghost" />}>
+              <Sheet.Close
+                render={<Button size="sm" shape="square" variant="ghost" />}
+              >
                 <RiCloseLine />
                 <span className="sr-only">Close AI chat</span>
-              </DrawerClose>
+              </Sheet.Close>
             </div>
-          </DrawerHeader>
+          </div>
           <MessageList
             assistantName={chatConfig.name}
             error={error}
@@ -579,8 +515,8 @@ export function AiChat({
               variant="textarea"
             />
           </div>
-        </DrawerContent>
-      </Drawer>
+        </Sheet.Content>
+      </Sheet>
     </>
   );
 }

@@ -1,11 +1,5 @@
 import { DocsLink } from "../../components/docs-link";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "../../components/ui/sheet";
+import { Sheet } from "@heyo-sh/heyo-ui/components/sheet";
 import type { TopNavigationProps } from "../../types";
 import { HeyoBrand } from "./brand";
 import { MenuGlyph, MoonGlyph, SunGlyph } from "./glyphs";
@@ -31,26 +25,26 @@ export function HeyoTopNavigation({
     <header className="heyo-docs-enter heyo-docs-enter--top-navigation sticky top-0 z-40 flex h-12 items-center border-b border-border bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
       {mobileNavigation ? (
         <Sheet>
-          <SheetTrigger
+          <Sheet.Trigger
             aria-label="Open documentation navigation"
             className={`${iconButtonClassName} ml-2 lg:hidden`}
           >
             <MenuGlyph className="size-4" />
             <span className="sr-only">Open documentation navigation</span>
-          </SheetTrigger>
-          <SheetContent
+          </Sheet.Trigger>
+          <Sheet.Content
             aria-describedby={undefined}
             className="flex flex-col gap-0 p-0 data-[side=left]:w-[min(19rem,calc(100vw-3rem))]"
             side="left"
           >
-            <SheetHeader className="min-h-12 shrink-0 flex-row items-center gap-2 border-b border-border px-3 py-0">
-              <SheetTitle className="sr-only">
+            <Sheet.Header className="min-h-12 shrink-0 flex-row items-center gap-2 border-b border-border px-3 py-0">
+              <Sheet.Title className="sr-only">
                 Documentation navigation
-              </SheetTitle>
+              </Sheet.Title>
               <HeyoBrand branding={branding} />
-            </SheetHeader>
+            </Sheet.Header>
             {mobileNavigation}
-          </SheetContent>
+          </Sheet.Content>
         </Sheet>
       ) : null}
       <DocsLink

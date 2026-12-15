@@ -1,6 +1,5 @@
 import type { ComponentProps, ComponentType, ReactNode } from "react";
 
-import type { BuiltInThemeName } from "./theme/names";
 import type { DocsLinkComponent } from "./components/docs-link";
 import type { ButtonVariant } from "./components/ui/button-variants";
 import type { AdobeAnalyticsConfig } from "./integrations/analytics/adobe";
@@ -48,7 +47,7 @@ export interface FooterConfig {
   website?: string;
 }
 
-/** A browser-safe button link displayed by themes that expose a header navigation slot. */
+/** A browser-safe button link displayed in the documentation header. */
 export interface HeaderNavigationItem {
   label: string;
   href: string;
@@ -486,27 +485,17 @@ export interface DocsModel {
 
 export interface LayoutProps {
   children: ReactNode;
-  /** A theme-owned header, omitted by themes that do not need one. */
   topNavigation?: ReactNode;
-  /** A theme-owned navigation area, omitted by themes without a sidebar. */
   sidebar?: ReactNode;
   colors: DocsColors;
 }
 
-/**
- * The area above the documentation shell. A theme can arrange the breadcrumb
- * and header actions however it needs.
- */
+/** Branding, breadcrumb and actions in the HEYO header. */
 export interface TopNavigationProps {
   branding: BrandingConfig;
   /** Application-owned JSX rendered in the theme's navigation slot. */
   navigation?: ReactNode;
-  /** Omitted when the active theme does not implement breadcrumbs. */
   breadcrumb?: ReactNode;
-  /** Omitted when the active theme does not expose group tabs in its header. */
-  tabs?: ReactNode;
-  /** A theme may render search in the header, sidebar, or neither. */
-  search?: ReactNode;
   /** Optional compact navigation control for small viewports. */
   mobileNavigation?: ReactNode;
   /** Theme state supplied by the rendering framework. */
@@ -527,11 +516,8 @@ export interface BreadcrumbProps {
 export interface SidebarProps {
   navigation: NavigationGroup[];
   currentPath: string;
-  /** Omitted when the active theme does not expose group tabs. */
   tabs?: ReactNode;
-  /** Omitted when the active theme does not expose local search. */
   search?: ReactNode;
-  /** Omitted when the active theme does not expose a sidebar footer. */
   footer?: ReactNode;
   /** Update labels replace section navigation for a changelog group. */
   changelogUpdates?: ChangelogUpdate[];
@@ -539,10 +525,6 @@ export interface SidebarProps {
 
 export interface SidebarFooterProps {
   footer: FooterConfig;
-  /** Theme state supplied by the rendering framework. */
-  isDark?: boolean;
-  /** Theme update handler supplied by the rendering framework. */
-  onThemeToggle?: () => void;
 }
 
 export interface PageActionsConfig {
@@ -595,29 +577,7 @@ export interface SearchProps {
 export interface TabsProps {
   /** All groups available to the left-hand group switcher. */
   navigation: NavigationGroup[];
-  /** Context for themes that need to distinguish page kinds in the switcher. */
-  navigationType: "documentation" | "changelog" | "openapi";
   currentPath: string;
-}
-
-export interface HeyoDocsThemeComponents {
-  Layout: ComponentType<LayoutProps>;
-  /** Optional chrome lets a theme omit or relocate standard controls. */
-  TopNavigation?: ComponentType<TopNavigationProps>;
-  Breadcrumb?: ComponentType<BreadcrumbProps>;
-  Sidebar?: ComponentType<SidebarProps>;
-  DocsPage: ComponentType<DocsPageProps>;
-  ChangelogPage: ComponentType<ChangelogPageProps>;
-  OpenApiPage: ComponentType<OpenApiPageProps>;
-  TableOfContents?: ComponentType<TableOfContentsProps>;
-  Tabs?: ComponentType<TabsProps>;
-  Search?: ComponentType<SearchProps>;
-  SidebarFooter?: ComponentType<SidebarFooterProps>;
-}
-
-export interface HeyoDocsTheme {
-  name: BuiltInThemeName;
-  components: HeyoDocsThemeComponents;
 }
 
 export interface DocsAppProps {
@@ -641,13 +601,6 @@ export interface DocsAppProps {
    * and changelog page. Keys are the JSX tag names used in MDX.
    */
   mdxComponents?: MdxComponents;
-  /** The statically selected theme implementation for this application. */
-  theme: HeyoDocsTheme;
-  /**
-   * Replaces selected components from the selected theme while preserving
-   * the rest of its documentation shell.
-   */
-  themeComponents?: Partial<HeyoDocsThemeComponents>;
   /**
    * Optional adapter for the application's client-side router. It is used for
    * internal documentation navigation; external links remain regular anchors.
@@ -661,9 +614,8 @@ export interface DocsAppProps {
 export interface HeyoDocsConfig {
   title: string;
   description: string;
-  theme: BuiltInThemeName;
   colors: DocsColors;
-  /** Declarative header buttons rendered by themes that expose a navigation slot. */
+  /** Button links displayed in the documentation header. */
   navigation?: HeaderNavigationItem[];
   groups: DocsGroupConfig[];
   footer: FooterConfig;
@@ -739,9 +691,8 @@ export type UserDocsGroup = UserDocumentationGroup | UserChangelogGroup;
 export interface UserHeyoDocsConfig {
   title?: string;
   description?: string;
-  theme?: BuiltInThemeName;
   colors?: DocsColors;
-  /** Declarative header buttons rendered by themes that expose a navigation slot. */
+  /** Button links displayed in the documentation header. */
   navigation?: UserHeaderNavigationItem[];
   groups?: UserDocsGroup[];
   footer?: FooterConfig;
