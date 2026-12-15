@@ -52,8 +52,7 @@
         "isbot": "5.2.3",
         "react": "19.3.1",
         "react-dom": "19.3.1",
-        "react-router": "8.4.0",
-        "zbsearch": "^4.0.4",
+        "react-router": "8.5.4",
         "zod": "4.6.5",
       },
       "devDependencies": {
@@ -80,7 +79,7 @@
     },
     "packages/heyo-docs": {
       "name": "@heyo-sh/heyo-docs",
-      "version": "5.0.0",
+      "version": "5.0.1",
       "dependencies": {
         "@heyo-sh/heyo-ui": "^0.6.0",
         "@mariozechner/pi-agent-core": "0.73.1",
@@ -1414,7 +1413,7 @@
 
     "react-refresh": ["react-refresh@0.18.0", "", {}, "sha512-QgT5//D3jfjJb6Gsjxv0Slpj23ip+HtOpnNgnb2S5zU3CB26G/IDPGoy4RJB42wzFE46DRsstbW6tKHoKbhAxw=="],
 
-    "react-router": ["react-router@8.4.0", "", { "dependencies": { "@remix-run/route-pattern": "^0.22.1", "cookie-es": "^3.1.1" }, "peerDependencies": { "react": ">=19.2.7", "react-dom": ">=19.2.7" }, "optionalPeers": ["react-dom"] }, "sha512-JtydAkBvU9UTEe5qNC+POhu+ZBNM7rlKY2IegwXc7Idj7xfRG16x5RZrw3mju+XlqBxfvb2ky9P3jUp9WyWC1g=="],
+    "react-router": ["react-router@8.5.4", "", { "dependencies": { "@remix-run/route-pattern": "^0.22.1", "cookie-es": "^3.1.1" }, "peerDependencies": { "@types/react": ">=19.2.0", "@types/react-dom": ">=19.2.0", "react": ">=19.2.7", "react-dom": ">=19.2.7" }, "optionalPeers": ["@types/react", "@types/react-dom", "react-dom"] }, "sha512-3ZBpdF373JnGSbLLCleX0lLtBlazee2wglvSiyA1R0WARYs/hXHgWpkvkPBaysDYXnAYtRoaOsZtrwAV5SrQlQ=="],
 
     "readdirp": ["readdirp@5.1.1", "", {}, "sha512-Kko+Y5XQ6fM+Ce3dq3m9YGxnacYZYl9cA1wZjaF3Vbry2L3i1qVg8+CAgNPsXRArPMUMCaOR7oa9Nqntc43JKA=="],
 
