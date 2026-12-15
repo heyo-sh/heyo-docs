@@ -1,5 +1,11 @@
 # @heyo-sh/heyo-docs
 
+## 5.0.1
+
+### Patch Changes
+
+- f7e4abb: Use the Heyo UI command palette and its built-in filtering for Ctrl+K / ⌘K documentation search.
+
 ## 5.0.0
 
 ### Major Changes
