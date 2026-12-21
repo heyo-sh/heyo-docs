@@ -15,7 +15,7 @@
   "dependencies": {
     "@astrojs/node": "^11.2.0",
     "@astrojs/react": "^7.1.4",
-    "@fontsource-variable/figtree": "^5.3.0",
+    "@fontsource-variable/figtree": "^5.3.1",
     "@remixicon/react": "^4.9.0",
     "astro": "7.5.2",
     "@heyo-sh/heyo-docs": "workspace:*",
