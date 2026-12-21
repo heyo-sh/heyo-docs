@@ -95,7 +95,7 @@ jobs:
 
       - name: Publish packages to npm
         if: steps.version.outputs.versioned == 'true' || github.event_name == 'workflow_dispatch'
-        uses: changesets/action/publish@v2.1.2
+        uses: changesets/action/publish@v2.2.0
         with:
           script: bun run release
           github-token: ${{ steps.app.outputs.token }}
