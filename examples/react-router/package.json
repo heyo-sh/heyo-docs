@@ -12,7 +12,7 @@
     "typecheck:workspace": "react-router typegen && tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource-variable/figtree": "^6.0.0",
     "@remixicon/react": "^4.9.0",
     "@react-router/node": "8.5.5",
     "beautiful-mermaid": "^1.1.3",
